@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" key="workflow.knime">
+    <entry key="customDescription" type="xstring" value="Lab4 tea naive bayes"/>
+    <config key="nodes">
+        <config key="node_1"><entry key="id" type="xint" value="1"/><entry key="node_settings_file" type="xstring" value="CSV Reader (#1)/settings.xml"/></config>
+        <config key="node_2"><entry key="id" type="xint" value="2"/><entry key="node_settings_file" type="xstring" value="Color Manager (#2)/settings.xml"/></config>
+        <config key="node_3"><entry key="id" type="xint" value="3"/><entry key="node_settings_file" type="xstring" value="Partitioning (#3)/settings.xml"/></config>
+        <config key="node_4"><entry key="id" type="xint" value="4"/><entry key="node_settings_file" type="xstring" value="Naive Bayes Learner (#4)/settings.xml"/></config>
+        <config key="node_5"><entry key="id" type="xint" value="5"/><entry key="node_settings_file" type="xstring" value="Naive Bayes Predictor (#5)/settings.xml"/></config>
+        <config key="node_6"><entry key="id" type="xint" value="6"/><entry key="node_settings_file" type="xstring" value="Scorer (#6)/settings.xml"/></config>
+        <config key="node_7"><entry key="id" type="xint" value="7"/><entry key="node_settings_file" type="xstring" value="Scatter Plot (#7)/settings.xml"/></config>
+    </config>
+    <config key="connections">
+        <config key="c0"><entry key="sourceID" type="xint" value="1"/><entry key="destID" type="xint" value="2"/><entry key="sourcePort" type="xint" value="1"/><entry key="destPort" type="xint" value="1"/></config>
+        <config key="c1"><entry key="sourceID" type="xint" value="2"/><entry key="destID" type="xint" value="3"/><entry key="sourcePort" type="xint" value="1"/><entry key="destPort" type="xint" value="1"/></config>
+        <config key="c2"><entry key="sourceID" type="xint" value="3"/><entry key="destID" type="xint" value="4"/><entry key="sourcePort" type="xint" value="1"/><entry key="destPort" type="xint" value="1"/></config>
+        <config key="c3"><entry key="sourceID" type="xint" value="4"/><entry key="destID" type="xint" value="5"/><entry key="sourcePort" type="xint" value="1"/><entry key="destPort" type="xint" value="1"/></config>
+        <config key="c4"><entry key="sourceID" type="xint" value="3"/><entry key="destID" type="xint" value="5"/><entry key="sourcePort" type="xint" value="2"/><entry key="destPort" type="xint" value="2"/></config>
+        <config key="c5"><entry key="sourceID" type="xint" value="5"/><entry key="destID" type="xint" value="6"/><entry key="sourcePort" type="xint" value="1"/><entry key="destPort" type="xint" value="1"/></config>
+        <config key="c6"><entry key="sourceID" type="xint" value="2"/><entry key="destID" type="xint" value="7"/><entry key="sourcePort" type="xint" value="1"/><entry key="destPort" type="xint" value="1"/></config>
+    </config>
+</config>

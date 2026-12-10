@@ -1,0 +1,178 @@
+{
+  "prep_sql": "COMMIT; -- сброс случайно открытой транзакции клиента\n\nINSERT INTO \"Наличие\" (\"ID_аптеки\", \"ID_медикамента\", \"Цена\")\nSELECT a.\"ID_аптеки\", m.\"ID_медикамента\", 199.00\nFROM \"Аптека\" a\nJOIN \"Медикамент\" m\n  ON m.\"Торговое_наименование\" = 'Кардиомагнил 75 мг №100'\nWHERE a.\"ID_аптеки\" IN (50, 51)\nON CONFLICT (\"ID_аптеки\", \"ID_медикамента\") DO NOTHING;\n\nINSERT INTO \"Наличие\" (\"ID_аптеки\", \"ID_медикамента\", \"Цена\")\nVALUES (51, 34, 205.40)\nON CONFLICT (\"ID_аптеки\", \"ID_медикамента\") DO NOTHING;\n\n-- узнать ID для опытов по изоляции\nSELECT a.\"ID_аптеки\", a.\"Название\", m.\"ID_медикамента\",\n       m.\"Торговое_наименование\", n.\"Цена\"\nFROM \"Наличие\" n\nJOIN \"Аптека\" a ON a.\"ID_аптеки\" = n.\"ID_аптеки\"\nJOIN \"Медикамент\" m ON m.\"ID_медикамента\" = n.\"ID_медикамента\"\nWHERE (n.\"ID_аптеки\", n.\"ID_медикамента\") IN ((50,50000),(51,34))\nORDER BY a.\"ID_аптеки\", m.\"ID_медикамента\";\n\nUPDATE \"Наличие\" SET \"Цена\" = 189.90\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\nUPDATE \"Наличие\" SET \"Цена\" = 205.40\nWHERE \"ID_аптеки\" = 51 AND \"ID_медикамента\" = 34;\nCOMMIT;\n\nSELECT a.\"ID_аптеки\", a.\"Название\", n.\"ID_медикамента\", n.\"Цена\"\nFROM \"Наличие\" n\nJOIN \"Аптека\" a ON a.\"ID_аптеки\" = n.\"ID_аптеки\"\nWHERE (n.\"ID_аптеки\", n.\"ID_медикамента\") IN ((50,50000),(51,34))\nORDER BY a.\"ID_аптеки\";",
+  "dirty": {
+    "sql_a": "BEGIN;\nUPDATE \"Наличие\" SET \"Цена\" = 777.77\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\n-- транзакция остаётся открытой, затем ROLLBACK;",
+    "sql_b": "BEGIN ISOLATION LEVEL READ UNCOMMITTED;\nSELECT \"Цена\" FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\nSHOW transaction_isolation;\nCOMMIT;",
+    "out_b": " transaction_isolation \n-----------------------\n read uncommitted\n(1 строка)\n\n  Цена   \n---------\n 189.90\n(1 строка)",
+    "price_seen": "189.90",
+    "price_after": "189.90",
+    "uncommitted": "777.77"
+  },
+  "nonrep": {
+    "sql": "BEGIN ISOLATION LEVEL READ COMMITTED;\nSELECT \"Цена\" FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\n-- здесь второй сеанс делает UPDATE и COMMIT\nSELECT \"Цена\" FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\nCOMMIT;",
+    "sql_rr": "BEGIN ISOLATION LEVEL REPEATABLE READ;\nSELECT \"Цена\" FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\n-- тот же UPDATE + COMMIT во втором сеансе\nSELECT \"Цена\" FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\nCOMMIT;",
+    "sql_other": "BEGIN;\nUPDATE \"Наличие\" SET \"Цена\" = 210.55\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\nCOMMIT;",
+    "out": "read committed: 1-е = 189.90, 2-е = 210.55\nrepeatable read: 1-е = 189.90, 2-е = 189.90",
+    "rc": [
+      "189.90",
+      "210.55"
+    ],
+    "rr": [
+      "189.90",
+      "189.90"
+    ]
+  },
+  "phantom": {
+    "sql": "BEGIN ISOLATION LEVEL READ COMMITTED;\nSELECT count(*) FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 51 AND \"Цена\" < 200;\n-- второй сеанс: INSERT + COMMIT\nSELECT count(*) FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 51 AND \"Цена\" < 200;\nCOMMIT;",
+    "sql_rr": "BEGIN ISOLATION LEVEL REPEATABLE READ;\nSELECT count(*) FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 51 AND \"Цена\" < 200;\nSELECT count(*) FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 51 AND \"Цена\" < 200;\nCOMMIT;",
+    "sql_sr": "BEGIN ISOLATION LEVEL SERIALIZABLE;\nSELECT count(*) FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 51 AND \"Цена\" < 200;\nSELECT count(*) FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 51 AND \"Цена\" < 200;\nCOMMIT;",
+    "sql_other": "INSERT INTO \"Наличие\" (\"ID_аптеки\", \"ID_медикамента\", \"Цена\")\nVALUES (51, 90001, 150.00);",
+    "out": "read committed: 293 и 294\nrepeatable read: 293 и 293\nserializable: 293 и 293",
+    "counts": {
+      "READ COMMITTED": [
+        293,
+        294
+      ],
+      "REPEATABLE READ": [
+        293,
+        293
+      ],
+      "SERIALIZABLE": [
+        293,
+        293
+      ]
+    }
+  },
+  "locks": {
+    "sql_holder": "BEGIN;\nUPDATE \"Наличие\" SET \"Цена\" = \"Цена\"\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\n-- COMMIT откладывается;",
+    "sql": "BEGIN;\nSELECT \"Цена\" FROM \"Наличие\"\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000\nFOR SHARE;",
+    "sql_pg_locks": "SELECT a.pid, a.state, l.locktype, l.mode, l.granted,\n       COALESCE(c.relname::text, l.locktype) AS объект\nFROM pg_locks l\nJOIN pg_stat_activity a ON a.pid = l.pid\nLEFT JOIN pg_class c ON c.oid = l.relation\nWHERE a.datname = current_database()\n  AND a.pid IN (25556, 14572);\nSELECT pg_blocking_pids(14572);",
+    "holder": 25556,
+    "waiter": 14572,
+    "blocking": [
+      25556
+    ],
+    "rows": [
+      [
+        14572,
+        "active",
+        "transactionid",
+        "ShareLock",
+        false,
+        "transactionid"
+      ],
+      [
+        14572,
+        "active",
+        "relation",
+        "RowShareLock",
+        true,
+        "Наличие_Цена"
+      ],
+      [
+        14572,
+        "active",
+        "relation",
+        "RowShareLock",
+        true,
+        "Наличие"
+      ],
+      [
+        14572,
+        "active",
+        "relation",
+        "RowShareLock",
+        true,
+        "Наличие_pkey"
+      ],
+      [
+        14572,
+        "active",
+        "relation",
+        "RowShareLock",
+        true,
+        "Наличие_ID_медикамента"
+      ],
+      [
+        14572,
+        "active",
+        "tuple",
+        "RowShareLock",
+        true,
+        "Наличие"
+      ],
+      [
+        14572,
+        "active",
+        "virtualxid",
+        "ExclusiveLock",
+        true,
+        "virtualxid"
+      ],
+      [
+        25556,
+        "idle in transaction",
+        "relation",
+        "RowExclusiveLock",
+        true,
+        "Наличие_Цена"
+      ],
+      [
+        25556,
+        "idle in transaction",
+        "relation",
+        "RowExclusiveLock",
+        true,
+        "Наличие_ID_медикамента"
+      ],
+      [
+        25556,
+        "idle in transaction",
+        "relation",
+        "RowExclusiveLock",
+        true,
+        "Наличие_pkey"
+      ],
+      [
+        25556,
+        "idle in transaction",
+        "relation",
+        "RowExclusiveLock",
+        true,
+        "Наличие"
+      ],
+      [
+        25556,
+        "idle in transaction",
+        "transactionid",
+        "ExclusiveLock",
+        true,
+        "transactionid"
+      ],
+      [
+        25556,
+        "idle in transaction",
+        "virtualxid",
+        "ExclusiveLock",
+        true,
+        "virtualxid"
+      ]
+    ]
+  },
+  "deadlock": {
+    "sql": "BEGIN;\nUPDATE \"Наличие\" SET \"Цена\" = \"Цена\"\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\nUPDATE \"Наличие\" SET \"Цена\" = \"Цена\"\nWHERE \"ID_аптеки\" = 51 AND \"ID_медикамента\" = 34;\nCOMMIT;",
+    "sql_1": "BEGIN;\nUPDATE \"Наличие\" SET \"Цена\" = \"Цена\"\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\nUPDATE \"Наличие\" SET \"Цена\" = \"Цена\"\nWHERE \"ID_аптеки\" = 51 AND \"ID_медикамента\" = 34;\nCOMMIT;",
+    "sql_2": "BEGIN;\nUPDATE \"Наличие\" SET \"Цена\" = \"Цена\"\nWHERE \"ID_аптеки\" = 51 AND \"ID_медикамента\" = 34;\nUPDATE \"Наличие\" SET \"Цена\" = \"Цена\"\nWHERE \"ID_аптеки\" = 50 AND \"ID_медикамента\" = 50000;\nCOMMIT;",
+    "error": "deadlock detected\nDETAIL:  Process 28464 waits for ShareLock on transaction 1146; blocked by process 27504.\nProcess 27504 waits for ShareLock on transaction 1145; blocked by process 28464.\nHINT:  See server log for query details.\nCONTEXT:  while updating tuple (664,124) in relation \"Наличие\""
+  },
+  "hpid": 25556,
+  "wpid": 14572,
+  "figs": {
+    "fig1": "D:\\ycheba_guap\\7 семестр\\МиспИСИТ\\lab2\\report_assets\\fig01_prep.png",
+    "fig2": "D:\\ycheba_guap\\7 семестр\\МиспИСИТ\\lab2\\report_assets\\fig02_dirty.png",
+    "fig3": "D:\\ycheba_guap\\7 семестр\\МиспИСИТ\\lab2\\report_assets\\fig03_nonrep.png",
+    "fig4": "D:\\ycheba_guap\\7 семестр\\МиспИСИТ\\lab2\\report_assets\\fig04_phantom.png",
+    "fig5": "D:\\ycheba_guap\\7 семестр\\МиспИСИТ\\lab2\\report_assets\\fig05_locks.png",
+    "fig6": "D:\\ycheba_guap\\7 семестр\\МиспИСИТ\\lab2\\report_assets\\fig06_deadlock.png"
+  }
+}

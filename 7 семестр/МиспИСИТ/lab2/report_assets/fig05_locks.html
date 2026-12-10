@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"/>
+<style>
+@font-face { font-family: PgMono; src: url(file:///C:/Windows/Fonts/consola.ttf) format('truetype'); }
+@font-face { font-family: PgUI; src: url(file:///C:/Windows/Fonts/segoeui.ttf) format('truetype'); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #2b2b2b; padding: 8px; }
+#cap {
+  width: 1366px; height: 885px; background: #1e1e1e; border: 1px solid #3c3c3c;
+  font-family: "Segoe UI", Tahoma, sans-serif; color: #e0e0e0; display: flex; flex-direction: column;
+}
+.bar { height: 42px; background: #323232; padding: 10px 14px; font-size: 13px; border-bottom: 1px solid #111; }
+.tabs { height: 36px; background: #252526; display: flex; align-items: end; padding-left: 8px; gap: 18px; font-size: 13px; }
+.tabs span { padding: 6px 8px 8px; color: #9cdcfe; }
+.tabs span.active { color: #fff; border-bottom: 2px solid #0078d4; }
+.editor {
+  height: 385px; margin: 0; padding: 10px 12px; overflow: hidden;
+  font-family: PgUI, "Segoe UI", PgMono, Consolas, monospace; font-size: 13px; line-height: 17px;
+  background: #1e1e1e; border-top: 1px solid #3c3c3c; white-space: pre; color: #d4d4d4;
+}
+.split { height: 6px; background: linear-gradient(#0078d4,#005a9e); flex-shrink: 0; }
+.panel { min-height: 384px; background: #fff; color: #222; padding: 10px 12px 14px; }
+.panel.output { flex: 1; }
+.meta { font-size: 12px; color: #666; margin-bottom: 8px; }
+table.grid { border-collapse: collapse; font-size: 13px; font-family: PgMono, PgUI, "Segoe UI", sans-serif; }
+table.grid th { background: #f0f0f0; border: 1px solid #c8c8c8; padding: 6px 10px; text-align: left; font-weight: 600; }
+table.grid td { border: 1px solid #dcdcdc; padding: 5px 10px; }
+.messages { font-family: PgMono, PgUI, "Segoe UI", sans-serif; font-size: 13px; line-height: 18px; }
+.err { color: #c00000; font-weight: bold; }
+.det, .hint { color: #444; }
+.msg { color: #111; }
+.status { height: 30px; background: #0078d4; color: #fff; font-size: 12px; padding: 6px 12px; }
+.cm { color: #6a9955; }
+</style></head><body>
+<div id="cap">
+  <div class="bar">misp_v9/postgres@PostgreSQL 18 — Query Tool</div>
+  <div class="tabs">
+    <span class="">Query</span>
+    <span class="active">Data Output</span>
+    <span class="">Messages</span>
+  </div>
+  <div class="editor"><span class="cm">-- сеанс 1 (держатель)</span>
+BEGIN;
+UPDATE "Наличие" SET "Цена" = "Цена"
+WHERE "ID_аптеки" = 50 AND "ID_медикамента" = 50000;
+<span class="cm">-- COMMIT откладывается;</span>
+
+<span class="cm">-- сеанс 2 (ожидает)</span>
+BEGIN;
+SELECT "Цена" FROM "Наличие"
+WHERE "ID_аптеки" = 50 AND "ID_медикамента" = 50000
+FOR SHARE;
+
+<span class="cm">-- снимок блокировок</span>
+SELECT a.pid, a.state, l.locktype, l.mode, l.granted,
+       COALESCE(c.relname::text, l.locktype) AS объект
+FROM pg_locks l
+JOIN pg_stat_activity a ON a.pid = l.pid
+LEFT JOIN pg_class c ON c.oid = l.relation
+WHERE a.datname = current_database()
+  AND a.pid IN (25556, 14572);
+SELECT pg_blocking_pids(14572);</div>
+  <div class="split"></div>
+  <div class="panel output"><div class="meta">Показаны строки: 1–10 из 10</div><table class="grid"><thead><tr><th>pid</th><th>locktype</th><th>mode</th><th>granted</th><th>объект</th></tr></thead><tbody><tr><td>14572</td><td>transactionid</td><td>ShareLock</td><td>нет</td><td>transactionid</td></tr><tr><td>14572</td><td>relation</td><td>RowShareLock</td><td>да</td><td>Наличие_Цена</td></tr><tr><td>14572</td><td>relation</td><td>RowShareLock</td><td>да</td><td>Наличие</td></tr><tr><td>14572</td><td>relation</td><td>RowShareLock</td><td>да</td><td>Наличие_pkey</td></tr><tr><td>14572</td><td>relation</td><td>RowShareLock</td><td>да</td><td>Наличие_ID_медикамента</td></tr><tr><td>14572</td><td>tuple</td><td>RowShareLock</td><td>да</td><td>Наличие</td></tr><tr><td>14572</td><td>virtualxid</td><td>ExclusiveLock</td><td>да</td><td>virtualxid</td></tr><tr><td>25556</td><td>relation</td><td>RowExclusiveLock</td><td>да</td><td>Наличие_Цена</td></tr><tr><td>25556</td><td>relation</td><td>RowExclusiveLock</td><td>да</td><td>Наличие_ID_медикамента</td></tr><tr><td>25556</td><td>relation</td><td>RowExclusiveLock</td><td>да</td><td>Наличие_pkey</td></tr></tbody></table></div>
+  <div class="status">PostgreSQL 18.6 | Запрос успешно выполнен.</div>
+</div>
+</body></html>

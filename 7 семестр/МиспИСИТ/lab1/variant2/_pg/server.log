@@ -1,0 +1,245 @@
+2026-12-10 03:27:58.338 MSK [27820] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-10 03:27:58.339 MSK [27820] LOG:  listening on IPv4 address "127.0.0.1", port 5433
+2026-12-10 03:27:58.804 MSK [5188] LOG:  database system was shut down at 2026-12-10 03:27:52 MSK
+2026-12-10 03:27:58.845 MSK [27820] LOG:  database system is ready to accept connections
+2026-12-10 03:32:58.695 MSK [17416] LOG:  checkpoint starting: time
+2026-12-10 03:33:03.289 MSK [17416] LOG:  checkpoint complete: wrote 40 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.351 s, sync=0.200 s, total=4.594 s; sync files=11, longest=0.067 s, average=0.019 s; distance=317 kB, estimate=317 kB; lsn=0/1842690, redo lsn=0/1842638
+2026-12-10 03:34:04.621 MSK [10852] FATAL:  database "misp_v9" does not exist
+2026-12-10 03:34:47.454 MSK [17416] LOG:  checkpoint starting: immediate force wait
+2026-12-10 03:34:47.707 MSK [17416] LOG:  checkpoint complete: wrote 4 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 4 recycled; write=0.004 s, sync=0.127 s, total=0.253 s; sync files=5, longest=0.041 s, average=0.026 s; distance=62580 kB, estimate=62580 kB; lsn=0/555F928, redo lsn=0/555F8D0
+2026-12-10 03:39:47.713 MSK [17416] LOG:  checkpoint starting: time
+2026-12-10 03:40:47.542 MSK [23504] ERROR:  invalid byte sequence for encoding "UTF8": 0xe0 0xef 0xf2
+2026-12-10 03:40:47.715 MSK [27412] ERROR:  invalid byte sequence for encoding "UTF8": 0xcd 0xe0
+2026-12-10 03:42:12.786 MSK [2916] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:12.880 MSK [21760] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:12.888 MSK [2916] WARNING:  there is no transaction in progress
+2026-12-10 03:42:13.169 MSK [22240] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:13.299 MSK [28624] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:13.773 MSK [4832] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:13.873 MSK [6140] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:14.599 MSK [5932] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:15.326 MSK [9884] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:16.042 MSK [18736] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:16.839 MSK [5684] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:16.931 MSK [23468] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:20.312 MSK [26820] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:20.464 MSK [18540] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:21.826 MSK [26820] ERROR:  deadlock detected
+2026-12-10 03:42:21.826 MSK [26820] DETAIL:  Process 26820 waits for ShareLock on transaction 953; blocked by process 18540.
+	Process 18540 waits for ShareLock on transaction 952; blocked by process 26820.
+	Process 26820: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+	Process 18540: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=50 AND "ID_медикамента"=50000
+2026-12-10 03:42:21.826 MSK [26820] HINT:  See server log for query details.
+2026-12-10 03:42:21.826 MSK [26820] CONTEXT:  while updating tuple (664,23) in relation "Наличие"
+2026-12-10 03:42:21.826 MSK [26820] STATEMENT:  UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+2026-12-10 03:42:58.373 MSK [24744] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:58.477 MSK [8132] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:58.484 MSK [24744] WARNING:  there is no transaction in progress
+2026-12-10 03:42:58.799 MSK [10944] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:58.903 MSK [13276] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:59.552 MSK [23596] WARNING:  there is already a transaction in progress
+2026-12-10 03:42:59.651 MSK [17972] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:00.477 MSK [19032] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:01.177 MSK [22100] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:01.977 MSK [18868] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:02.920 MSK [25536] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:03.023 MSK [2016] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:07.122 MSK [17676] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:07.461 MSK [22448] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:09.041 MSK [17676] ERROR:  deadlock detected
+2026-12-10 03:43:09.041 MSK [17676] DETAIL:  Process 17676 waits for ShareLock on transaction 974; blocked by process 22448.
+	Process 22448 waits for ShareLock on transaction 973; blocked by process 17676.
+	Process 17676: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+	Process 22448: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=50 AND "ID_медикамента"=50000
+2026-12-10 03:43:09.041 MSK [17676] HINT:  See server log for query details.
+2026-12-10 03:43:09.041 MSK [17676] CONTEXT:  while updating tuple (664,47) in relation "Наличие"
+2026-12-10 03:43:09.041 MSK [17676] STATEMENT:  UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+2026-12-10 03:43:57.659 MSK [15600] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:57.774 MSK [24124] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:57.783 MSK [15600] WARNING:  there is no transaction in progress
+2026-12-10 03:43:58.297 MSK [22700] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:58.397 MSK [25808] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:59.065 MSK [27984] WARNING:  there is already a transaction in progress
+2026-12-10 03:43:59.174 MSK [26296] WARNING:  there is already a transaction in progress
+2026-12-10 03:44:00.049 MSK [24160] WARNING:  there is already a transaction in progress
+2026-12-10 03:44:00.790 MSK [9028] WARNING:  there is already a transaction in progress
+2026-12-10 03:44:01.627 MSK [28264] WARNING:  there is already a transaction in progress
+2026-12-10 03:44:02.566 MSK [25280] WARNING:  there is already a transaction in progress
+2026-12-10 03:44:02.668 MSK [8072] WARNING:  there is already a transaction in progress
+2026-12-10 03:44:06.787 MSK [22244] WARNING:  there is already a transaction in progress
+2026-12-10 03:44:07.107 MSK [19400] WARNING:  there is already a transaction in progress
+2026-12-10 03:44:08.701 MSK [22244] ERROR:  deadlock detected
+2026-12-10 03:44:08.701 MSK [22244] DETAIL:  Process 22244 waits for ShareLock on transaction 995; blocked by process 19400.
+	Process 19400 waits for ShareLock on transaction 994; blocked by process 22244.
+	Process 22244: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+	Process 19400: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=50 AND "ID_медикамента"=50000
+2026-12-10 03:44:08.701 MSK [22244] HINT:  See server log for query details.
+2026-12-10 03:44:08.701 MSK [22244] CONTEXT:  while updating tuple (664,71) in relation "Наличие"
+2026-12-10 03:44:08.701 MSK [22244] STATEMENT:  UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+2026-12-10 03:44:20.238 MSK [17416] LOG:  checkpoint complete: wrote 4528 buffers (27.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 4 recycled; write=269.321 s, sync=3.050 s, total=272.525 s; sync files=325, longest=0.027 s, average=0.010 s; distance=73598 kB, estimate=73598 kB; lsn=0/9D5E738, redo lsn=0/9D3F2A8
+2026-12-10 03:47:56.731 MSK [28400] WARNING:  there is already a transaction in progress
+2026-12-10 03:47:56.827 MSK [20780] WARNING:  there is already a transaction in progress
+2026-12-10 03:47:56.833 MSK [28400] WARNING:  there is no transaction in progress
+2026-12-10 03:47:57.211 MSK [28412] WARNING:  there is already a transaction in progress
+2026-12-10 03:47:57.312 MSK [22952] WARNING:  there is already a transaction in progress
+2026-12-10 03:47:57.821 MSK [9076] WARNING:  there is already a transaction in progress
+2026-12-10 03:47:57.907 MSK [6140] WARNING:  there is already a transaction in progress
+2026-12-10 03:47:58.670 MSK [16936] WARNING:  there is already a transaction in progress
+2026-12-10 03:47:59.419 MSK [23840] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:00.130 MSK [10200] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:01.065 MSK [22196] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:01.165 MSK [23108] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:05.259 MSK [25968] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:05.460 MSK [25564] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:07.168 MSK [25968] ERROR:  deadlock detected
+2026-12-10 03:48:07.168 MSK [25968] DETAIL:  Process 25968 waits for ShareLock on transaction 1016; blocked by process 25564.
+	Process 25564 waits for ShareLock on transaction 1015; blocked by process 25968.
+	Process 25968: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+	Process 25564: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=50 AND "ID_медикамента"=50000
+2026-12-10 03:48:07.168 MSK [25968] HINT:  See server log for query details.
+2026-12-10 03:48:07.168 MSK [25968] CONTEXT:  while updating tuple (664,95) in relation "Наличие"
+2026-12-10 03:48:07.168 MSK [25968] STATEMENT:  UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+2026-12-10 03:48:38.194 MSK [17992] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:38.283 MSK [25552] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:38.290 MSK [17992] WARNING:  there is no transaction in progress
+2026-12-10 03:48:38.693 MSK [26128] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:38.788 MSK [4112] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:39.285 MSK [21868] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:39.400 MSK [19308] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:40.272 MSK [9884] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:40.968 MSK [18452] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:41.685 MSK [1156] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:42.489 MSK [23308] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:42.586 MSK [8664] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:46.807 MSK [16996] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:46.896 MSK [24536] WARNING:  there is already a transaction in progress
+2026-12-10 03:48:48.726 MSK [16996] ERROR:  deadlock detected
+2026-12-10 03:48:48.726 MSK [16996] DETAIL:  Process 16996 waits for ShareLock on transaction 1037; blocked by process 24536.
+	Process 24536 waits for ShareLock on transaction 1036; blocked by process 16996.
+	Process 16996: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+	Process 24536: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=50 AND "ID_медикамента"=50000
+2026-12-10 03:48:48.726 MSK [16996] HINT:  See server log for query details.
+2026-12-10 03:48:48.726 MSK [16996] CONTEXT:  while updating tuple (664,119) in relation "Наличие"
+2026-12-10 03:48:48.726 MSK [16996] STATEMENT:  UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+2026-12-10 03:49:47.275 MSK [17416] LOG:  checkpoint starting: time
+2026-12-10 03:49:48.959 MSK [17416] LOG:  checkpoint complete: wrote 13 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.417 s, sync=0.194 s, total=1.685 s; sync files=7, longest=0.045 s, average=0.028 s; distance=134 kB, estimate=66252 kB; lsn=0/9D60DA8, redo lsn=0/9D60D50
+2026-12-10 04:05:26.541 MSK [22460] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:26.646 MSK [27428] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:26.653 MSK [22460] WARNING:  there is no transaction in progress
+2026-12-10 04:05:27.074 MSK [16144] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:27.280 MSK [28008] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:27.827 MSK [22824] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:27.938 MSK [24420] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:28.655 MSK [18164] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:29.408 MSK [1940] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:30.246 MSK [27568] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:31.106 MSK [7668] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:31.327 MSK [11000] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:35.313 MSK [14036] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:35.508 MSK [20604] WARNING:  there is already a transaction in progress
+2026-12-10 04:05:37.230 MSK [14036] ERROR:  deadlock detected
+2026-12-10 04:05:37.230 MSK [14036] DETAIL:  Process 14036 waits for ShareLock on transaction 1058; blocked by process 20604.
+	Process 20604 waits for ShareLock on transaction 1057; blocked by process 14036.
+	Process 14036: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+	Process 20604: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=50 AND "ID_медикамента"=50000
+2026-12-10 04:05:37.230 MSK [14036] HINT:  See server log for query details.
+2026-12-10 04:05:37.230 MSK [14036] CONTEXT:  while updating tuple (664,143) in relation "Наличие"
+2026-12-10 04:05:37.230 MSK [14036] STATEMENT:  UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+2026-12-10 04:09:47.996 MSK [17416] LOG:  checkpoint starting: time
+2026-12-10 04:09:49.436 MSK [17416] LOG:  checkpoint complete: wrote 11 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.208 s, sync=0.168 s, total=1.440 s; sync files=7, longest=0.045 s, average=0.024 s; distance=84 kB, estimate=59635 kB; lsn=0/9D75E48, redo lsn=0/9D75DF0
+2026-12-10 04:16:41.907 MSK [26724] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:42.006 MSK [2672] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:42.014 MSK [26724] WARNING:  there is no transaction in progress
+2026-12-10 04:16:42.490 MSK [17276] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:42.590 MSK [4260] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:43.099 MSK [12460] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:43.231 MSK [12692] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:44.024 MSK [26652] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:44.732 MSK [3732] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:45.634 MSK [15100] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:46.466 MSK [28628] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:46.577 MSK [17676] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:50.670 MSK [16864] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:50.858 MSK [1792] WARNING:  there is already a transaction in progress
+2026-12-10 04:16:52.590 MSK [16864] ERROR:  deadlock detected
+2026-12-10 04:16:52.590 MSK [16864] DETAIL:  Process 16864 waits for ShareLock on transaction 1080; blocked by process 1792.
+	Process 1792 waits for ShareLock on transaction 1079; blocked by process 16864.
+	Process 16864: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+	Process 1792: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=50 AND "ID_медикамента"=50000
+2026-12-10 04:16:52.590 MSK [16864] HINT:  See server log for query details.
+2026-12-10 04:16:52.590 MSK [16864] CONTEXT:  while updating tuple (664,6) in relation "Наличие"
+2026-12-10 04:16:52.590 MSK [16864] STATEMENT:  UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+2026-12-10 04:19:47.470 MSK [17416] LOG:  checkpoint starting: time
+2026-12-10 04:19:48.898 MSK [17416] LOG:  checkpoint complete: wrote 11 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.197 s, sync=0.152 s, total=1.429 s; sync files=7, longest=0.045 s, average=0.022 s; distance=86 kB, estimate=53680 kB; lsn=0/9D8B7B0, redo lsn=0/9D8B758
+2026-12-10 04:20:01.296 MSK [23948] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:01.402 MSK [18648] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:01.408 MSK [23948] WARNING:  there is no transaction in progress
+2026-12-10 04:20:01.701 MSK [8136] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:01.891 MSK [24840] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:02.296 MSK [9556] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:02.401 MSK [24652] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:03.068 MSK [24744] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:03.901 MSK [22896] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:04.583 MSK [14176] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:05.404 MSK [26576] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:05.497 MSK [27684] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:09.601 MSK [15248] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:09.836 MSK [11304] WARNING:  there is already a transaction in progress
+2026-12-10 04:20:11.517 MSK [15248] ERROR:  deadlock detected
+2026-12-10 04:20:11.517 MSK [15248] DETAIL:  Process 15248 waits for ShareLock on transaction 1102; blocked by process 11304.
+	Process 11304 waits for ShareLock on transaction 1101; blocked by process 15248.
+	Process 15248: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+	Process 11304: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=50 AND "ID_медикамента"=50000
+2026-12-10 04:20:11.517 MSK [15248] HINT:  See server log for query details.
+2026-12-10 04:20:11.517 MSK [15248] CONTEXT:  while updating tuple (664,48) in relation "Наличие"
+2026-12-10 04:20:11.517 MSK [15248] STATEMENT:  UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+2026-12-10 04:21:19.217 MSK [11352] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:19.324 MSK [15552] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:19.332 MSK [11352] WARNING:  there is no transaction in progress
+2026-12-10 04:21:19.692 MSK [25796] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:19.802 MSK [17804] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:20.328 MSK [21572] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:20.464 MSK [17444] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:21.211 MSK [18360] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:21.986 MSK [22492] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:22.809 MSK [21588] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:23.704 MSK [11188] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:23.824 MSK [17876] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:27.975 MSK [17748] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:28.159 MSK [5448] WARNING:  there is already a transaction in progress
+2026-12-10 04:21:29.887 MSK [17748] ERROR:  deadlock detected
+2026-12-10 04:21:29.887 MSK [17748] DETAIL:  Process 17748 waits for ShareLock on transaction 1124; blocked by process 5448.
+	Process 5448 waits for ShareLock on transaction 1123; blocked by process 17748.
+	Process 17748: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+	Process 5448: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=50 AND "ID_медикамента"=50000
+2026-12-10 04:21:29.887 MSK [17748] HINT:  See server log for query details.
+2026-12-10 04:21:29.887 MSK [17748] CONTEXT:  while updating tuple (664,87) in relation "Наличие"
+2026-12-10 04:21:29.887 MSK [17748] STATEMENT:  UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+2026-12-10 04:22:26.967 MSK [4912] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:27.174 MSK [27584] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:27.181 MSK [4912] WARNING:  there is no transaction in progress
+2026-12-10 04:22:27.491 MSK [25256] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:27.591 MSK [28320] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:28.093 MSK [25488] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:28.209 MSK [26148] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:29.030 MSK [28268] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:29.787 MSK [17148] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:30.481 MSK [15228] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:31.298 MSK [25556] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:31.396 MSK [14572] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:35.529 MSK [28464] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:35.732 MSK [27504] WARNING:  there is already a transaction in progress
+2026-12-10 04:22:37.444 MSK [28464] ERROR:  deadlock detected
+2026-12-10 04:22:37.444 MSK [28464] DETAIL:  Process 28464 waits for ShareLock on transaction 1146; blocked by process 27504.
+	Process 27504 waits for ShareLock on transaction 1145; blocked by process 28464.
+	Process 28464: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+	Process 27504: UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=50 AND "ID_медикамента"=50000
+2026-12-10 04:22:37.444 MSK [28464] HINT:  See server log for query details.
+2026-12-10 04:22:37.444 MSK [28464] CONTEXT:  while updating tuple (664,124) in relation "Наличие"
+2026-12-10 04:22:37.444 MSK [28464] STATEMENT:  UPDATE "Наличие" SET "Цена" = "Цена" WHERE "ID_аптеки"=51 AND "ID_медикамента"=34
+2026-12-10 04:24:47.915 MSK [17416] LOG:  checkpoint starting: time
+2026-12-10 04:24:49.384 MSK [17416] LOG:  checkpoint complete: wrote 11 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.198 s, sync=0.169 s, total=1.469 s; sync files=7, longest=0.045 s, average=0.025 s; distance=90 kB, estimate=48321 kB; lsn=0/9DA20E8, redo lsn=0/9DA2058
+2026-12-10 04:29:47.403 MSK [17416] LOG:  checkpoint starting: time
+2026-12-10 04:29:47.646 MSK [17416] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.111 s, sync=0.040 s, total=0.243 s; sync files=2, longest=0.027 s, average=0.020 s; distance=4 kB, estimate=43489 kB; lsn=0/9DA3378, redo lsn=0/9DA3320
+2026-12-10 04:34:47.651 MSK [17416] LOG:  checkpoint starting: time
+2026-12-10 04:34:47.878 MSK [17416] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.108 s, sync=0.035 s, total=0.227 s; sync files=2, longest=0.023 s, average=0.018 s; distance=4 kB, estimate=39141 kB; lsn=0/9DA4760, redo lsn=0/9DA4708

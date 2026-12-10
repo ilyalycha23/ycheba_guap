@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"/>
+<style>
+@font-face { font-family: PgMono; src: url(file:///C:/Windows/Fonts/consola.ttf) format('truetype'); }
+@font-face { font-family: PgUI; src: url(file:///C:/Windows/Fonts/segoeui.ttf) format('truetype'); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #2b2b2b; padding: 8px; }
+#cap {
+  width: 1366px; height: 976px; background: #1e1e1e; border: 1px solid #3c3c3c;
+  font-family: "Segoe UI", Tahoma, sans-serif; color: #e0e0e0; display: flex; flex-direction: column;
+}
+.bar { height: 42px; background: #323232; padding: 10px 14px; font-size: 13px; border-bottom: 1px solid #111; }
+.tabs { height: 36px; background: #252526; display: flex; align-items: end; padding-left: 8px; gap: 18px; font-size: 13px; }
+.tabs span { padding: 6px 8px 8px; color: #9cdcfe; }
+.tabs span.active { color: #fff; border-bottom: 2px solid #0078d4; }
+.editor {
+  height: 560px; margin: 0; padding: 10px 12px; overflow: hidden;
+  font-family: PgUI, "Segoe UI", PgMono, Consolas, monospace; font-size: 13px; line-height: 17px;
+  background: #1e1e1e; border-top: 1px solid #3c3c3c; white-space: pre; color: #d4d4d4;
+}
+.split { height: 6px; background: linear-gradient(#0078d4,#005a9e); flex-shrink: 0; }
+.panel { min-height: 300px; background: #fff; color: #222; padding: 10px 12px 14px; }
+.panel.output { flex: 1; }
+.meta { font-size: 12px; color: #666; margin-bottom: 8px; }
+table.grid { border-collapse: collapse; font-size: 13px; font-family: PgMono, PgUI, "Segoe UI", sans-serif; }
+table.grid th { background: #f0f0f0; border: 1px solid #c8c8c8; padding: 6px 10px; text-align: left; font-weight: 600; }
+table.grid td { border: 1px solid #dcdcdc; padding: 5px 10px; }
+.messages { font-family: PgMono, PgUI, "Segoe UI", sans-serif; font-size: 13px; line-height: 18px; }
+.err { color: #c00000; font-weight: bold; }
+.det, .hint { color: #444; }
+.msg { color: #111; }
+.status { height: 30px; background: #0078d4; color: #fff; font-size: 12px; padding: 6px 12px; }
+.cm { color: #6a9955; }
+</style></head><body>
+<div id="cap">
+  <div class="bar">misp_v9/postgres@PostgreSQL 18 — Query Tool</div>
+  <div class="tabs">
+    <span class="">Query</span>
+    <span class="active">Data Output</span>
+    <span class="">Messages</span>
+  </div>
+  <div class="editor">COMMIT; -- сброс случайно открытой транзакции клиента
+
+INSERT INTO "Наличие" ("ID_аптеки", "ID_медикамента", "Цена")
+SELECT a."ID_аптеки", m."ID_медикамента", 199.00
+FROM "Аптека" a
+JOIN "Медикамент" m
+  ON m."Торговое_наименование" = 'Кардиомагнил 75 мг №100'
+WHERE a."ID_аптеки" IN (50, 51)
+ON CONFLICT ("ID_аптеки", "ID_медикамента") DO NOTHING;
+
+INSERT INTO "Наличие" ("ID_аптеки", "ID_медикамента", "Цена")
+VALUES (51, 34, 205.40)
+ON CONFLICT ("ID_аптеки", "ID_медикамента") DO NOTHING;
+
+<span class="cm">-- узнать ID для опытов по изоляции</span>
+SELECT a."ID_аптеки", a."Название", m."ID_медикамента",
+       m."Торговое_наименование", n."Цена"
+FROM "Наличие" n
+JOIN "Аптека" a ON a."ID_аптеки" = n."ID_аптеки"
+JOIN "Медикамент" m ON m."ID_медикамента" = n."ID_медикамента"
+WHERE (n."ID_аптеки", n."ID_медикамента") IN ((50,50000),(51,34))
+ORDER BY a."ID_аптеки", m."ID_медикамента";
+
+UPDATE "Наличие" SET "Цена" = 189.90
+WHERE "ID_аптеки" = 50 AND "ID_медикамента" = 50000;
+UPDATE "Наличие" SET "Цена" = 205.40
+WHERE "ID_аптеки" = 51 AND "ID_медикамента" = 34;
+COMMIT;
+
+SELECT a."ID_аптеки", a."Название", n."ID_медикамента", n."Цена"
+FROM "Наличие" n
+JOIN "Аптека" a ON a."ID_аптеки" = n."ID_аптеки"
+WHERE (n."ID_аптеки", n."ID_медикамента") IN ((50,50000),(51,34))
+ORDER BY a."ID_аптеки";</div>
+  <div class="split"></div>
+  <div class="panel output"><div class="meta">Показаны строки: 1–2 из 2</div><table class="grid"><thead><tr><th>ID_аптеки</th><th>Название</th><th>ID_медикамента</th><th>Цена</th></tr></thead><tbody><tr><td>50</td><td>Аптека №50</td><td>50000</td><td>189.90</td></tr><tr><td>51</td><td>Аптека №51</td><td>34</td><td>205.40</td></tr></tbody></table></div>
+  <div class="status">PostgreSQL 18.6 | Запрос успешно выполнен.</div>
+</div>
+</body></html>

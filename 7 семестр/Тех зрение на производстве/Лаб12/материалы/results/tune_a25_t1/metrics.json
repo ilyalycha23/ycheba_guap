@@ -1,0 +1,15 @@
+{
+  "min_area_px": 25,
+  "tolerance_px": 1,
+  "iou_threshold": 0.33,
+  "images": 10,
+  "tp": 53,
+  "fp": 162,
+  "fn": 9,
+  "precision": 0.24651162790697675,
+  "recall": 0.8548387096774194,
+  "f1": 0.38267148014440433,
+  "control_pairs": 2,
+  "controls_with_false_alarms": 0,
+  "defective_pairs_without_detections": 0
+}

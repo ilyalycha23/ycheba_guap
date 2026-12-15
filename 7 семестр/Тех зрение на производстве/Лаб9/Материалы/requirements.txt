@@ -1,0 +1,7 @@
+opencv-python-headless>=4.9,<6
+numpy>=1.26,<3
+pytesseract>=0.3.13,<0.4
+Pillow>=10,<14
+qrcode>=8,<9
+python-barcode>=0.16,<0.17
+zxing-cpp>=2.3,<4

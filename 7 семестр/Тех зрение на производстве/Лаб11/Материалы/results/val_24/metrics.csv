@@ -1,0 +1,2 @@
+﻿split,threshold,normalized,frames,reference_defects,tp,fp,fn,precision,recall,f1,class_accuracy_matched,good_frames,false_alarm_frames
+val,24,1,24,18,17,3,1,0.85,0.9444,0.8947,0.8824,6,1

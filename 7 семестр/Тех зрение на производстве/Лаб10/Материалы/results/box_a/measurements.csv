@@ -1,0 +1,2 @@
+﻿shape;top_scale_mm_px;side_scale_mm_px;height_mm;area_mm2;perimeter_mm;u1_px;v1_px;u2_px;v2_px;uc_px;vc_px;length_mm;width_mm;angle_deg;volume_cm3;x_mm;y_mm;z_mm;xr_mm;yr_mm;zr_mm;theta_work_deg;theta_robot_deg
+box;0.26667;0.33333;61.33333;7608.60444;367.57787;59.00000;35.00000;541.00000;425.00000;300.00000;230.00000;112.37328;68.40385;22.05106;471.45493;-8.00000;-1.33333;61.33333;501.33333;142.00000;81.33333;-22.05106;67.94894

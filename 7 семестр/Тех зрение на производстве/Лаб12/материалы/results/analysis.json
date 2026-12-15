@@ -1,0 +1,109 @@
+{
+  "tune_experiments": [
+    {
+      "folder": "tune_a1_t0",
+      "min_area": 1,
+      "tolerance": 0,
+      "tp": 51,
+      "fp": 3849,
+      "fn": 11,
+      "precision": 0.013076923076923076,
+      "recall": 0.8225806451612904,
+      "f1": 0.02574457344775366
+    },
+    {
+      "folder": "tune_a12_t1",
+      "min_area": 12,
+      "tolerance": 1,
+      "tp": 59,
+      "fp": 245,
+      "fn": 3,
+      "precision": 0.19407894736842105,
+      "recall": 0.9516129032258065,
+      "f1": 0.3224043715846995
+    },
+    {
+      "folder": "tune_a25_t1",
+      "min_area": 25,
+      "tolerance": 1,
+      "tp": 53,
+      "fp": 162,
+      "fn": 9,
+      "precision": 0.24651162790697675,
+      "recall": 0.8548387096774194,
+      "f1": 0.38267148014440433
+    },
+    {
+      "folder": "tune_a25_t2",
+      "min_area": 25,
+      "tolerance": 2,
+      "tp": 32,
+      "fp": 69,
+      "fn": 30,
+      "precision": 0.31683168316831684,
+      "recall": 0.5161290322580645,
+      "f1": 0.39263803680981596
+    },
+    {
+      "folder": "tune_a60_t2",
+      "min_area": 60,
+      "tolerance": 2,
+      "tp": 24,
+      "fp": 24,
+      "fn": 38,
+      "precision": 0.5,
+      "recall": 0.3870967741935484,
+      "f1": 0.43636363636363634
+    }
+  ],
+  "selected": {
+    "min_area": 60,
+    "tolerance": 2,
+    "folder": "tune_a60_t2"
+  },
+  "test_baseline": {
+    "min_area_px": 1,
+    "tolerance_px": 0,
+    "iou_threshold": 0.33,
+    "images": 10,
+    "tp": 37,
+    "fp": 1900,
+    "fn": 26,
+    "precision": 0.019101703665462055,
+    "recall": 0.5873015873015873,
+    "f1": 0.037,
+    "control_pairs": 2,
+    "controls_with_false_alarms": 0,
+    "defective_pairs_without_detections": 0
+  },
+  "test_selected": {
+    "min_area_px": 60,
+    "tolerance_px": 2,
+    "iou_threshold": 0.33,
+    "images": 10,
+    "tp": 23,
+    "fp": 29,
+    "fn": 40,
+    "precision": 0.4423076923076923,
+    "recall": 0.36507936507936506,
+    "f1": 0.4,
+    "control_pairs": 2,
+    "controls_with_false_alarms": 0,
+    "defective_pairs_without_detections": 0
+  },
+  "shift_demo": {
+    "shifted_boxes": 24,
+    "corrected_boxes": 0,
+    "min_area": 25
+  },
+  "examples": {
+    "masks_pair": "00041000",
+    "tp_image": "12100001",
+    "fp_image": "12100003",
+    "fn_image": "12100000"
+  },
+  "classes_00041000": {
+    "break_class_1": "539 259 592 316",
+    "bridge_class_2": "454 300 493 396"
+  }
+}

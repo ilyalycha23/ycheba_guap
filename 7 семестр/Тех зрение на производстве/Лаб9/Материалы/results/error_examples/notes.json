@@ -1,0 +1,60 @@
+{
+  "note_no_read": "На итоговой выборке test все положительные коды прочитаны верно (no_read = 0). Вместо отказа кода приведён близкий случай ошибки OCR при correct.",
+  "cases": [
+    {
+      "case": "ex01",
+      "kind": "correct_code_text",
+      "id": "test_12",
+      "reason": "QR-код и строка PART-0213 LOT-03 совпали с эталоном после нормализации.",
+      "code_status": "correct",
+      "text_expected": "PART-0213 LOT-03",
+      "ocr": "PART-0213 LOT-03",
+      "edit_errors": "0",
+      "codes": "[\"P0213-L03\"]"
+    },
+    {
+      "case": "ex02",
+      "kind": "code_ok_text_wrong",
+      "id": "test_00",
+      "reason": "QR-код верный; в номере партии символ «0» распознан как латинская «O».",
+      "code_status": "correct",
+      "text_expected": "PART-0201 LOT-01",
+      "ocr": "PART-0201 LOT-O1",
+      "edit_errors": "1",
+      "codes": "[\"P0201-L01\"]"
+    },
+    {
+      "case": "ex03",
+      "kind": "ocr_single_char",
+      "id": "test_04",
+      "reason": "Одна замена в строке (CER = 1/16): «LOT-O05» вместо «LOT-05» при верном коде.",
+      "code_status": "correct",
+      "text_expected": "PART-0205 LOT-05",
+      "ocr": "PART-0205 LOT-O05",
+      "edit_errors": "1",
+      "codes": "[\"P0205-L05\"]"
+    },
+    {
+      "case": "ex04",
+      "kind": "false_ocr_negative",
+      "id": "test_20",
+      "reason": "На изображении без маркировки Tesseract вернул непустой мусорный текст в области OCR.",
+      "code_status": "true_negative",
+      "text_expected": "",
+      "ocr": "Be",
+      "edit_errors": "0",
+      "codes": "[]"
+    },
+    {
+      "case": "ex05",
+      "kind": "no_code_fail_absent",
+      "id": "test_10",
+      "reason": "Отказов чтения кода (no_read) на test не было; показана типичная путаница 0/O на QR.",
+      "code_status": "correct",
+      "text_expected": "PART-0211 LOT-01",
+      "ocr": "PART-0211 LOT-O1",
+      "edit_errors": "1",
+      "codes": "[\"P0211-L01\"]"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Измерение отрезков на изображении</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172633; background: #f3f5f7; }
+    body { margin: 0; }
+    main { max-width: 860px; padding: 28px 20px; margin: auto; }
+    h1 { margin: 0 0 10px; font-size: 1.65rem; }
+    p { margin: 0 0 14px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 14px 0; }
+    label { font-weight: 600; }
+    button { font: inherit; border: 1px solid #718493; background: white; border-radius: 4px; padding: 5px 10px; }
+    canvas { display: block; width: auto; height: auto; max-width: 100%; cursor: crosshair; }
+    canvas[hidden] { display: none; }
+    .display { display: inline-block; outline: 1px solid #bac8d2; background: white; max-width: 100%; }
+    output { font-weight: 600; }
+    ol { margin: 6px 0 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Измерение отрезков на изображении</h1>
+  <p>Откройте PNG и щёлкните по двум концам отрезка. Длина рассчитывается в пикселях исходного изображения.</p>
+  <div class="toolbar">
+    <label for="image">Изображение</label>
+    <input id="image" type="file" accept="image/*">
+    <button id="clear" type="button" disabled>Очистить отрезки</button>
+  </div>
+  <div class="display"><canvas id="canvas" hidden></canvas></div>
+  <p><output id="message" aria-live="polite">Выберите файл.</output></p>
+  <ol id="lengths" aria-label="Измеренные отрезки"></ol>
+</main>
+<script>
+  const file = document.querySelector('#image');
+  const canvas = document.querySelector('#canvas');
+  const context = canvas.getContext('2d');
+  const announcement = document.querySelector('#message');
+  const list = document.querySelector('#lengths');
+  const clear = document.querySelector('#clear');
+  let shownImage = null;
+  let pendingPoint = null;
+  let segments = [];
+
+  function redraw() {
+    context.drawImage(shownImage, 0, 0);
+    context.lineWidth = Math.max(1.5, canvas.width / 400);
+    for (const [a, b] of segments) {
+      context.beginPath();
+      context.moveTo(a.x, a.y);
+      context.lineTo(b.x, b.y);
+      context.strokeStyle = '#db3722';
+      context.stroke();
+    }
+    for (const point of [...segments.flat(), ...(pendingPoint ? [pendingPoint] : [])]) {
+      context.fillStyle = '#db3722';
+      context.beginPath();
+      context.arc(point.x, point.y, Math.max(2.5, canvas.width / 270), 0, 2 * Math.PI);
+      context.fill();
+    }
+  }
+
+  function reset() {
+    pendingPoint = null;
+    segments = [];
+    list.replaceChildren();
+    announcement.textContent = 'Укажите начало отрезка.';
+    redraw();
+  }
+
+  file.addEventListener('change', () => {
+    if (!file.files.length) return;
+    const source = URL.createObjectURL(file.files[0]);
+    const next = new Image();
+    next.addEventListener('load', () => {
+      URL.revokeObjectURL(source);
+      shownImage = next;
+      canvas.width = next.naturalWidth;
+      canvas.height = next.naturalHeight;
+      canvas.hidden = false;
+      clear.disabled = false;
+      reset();
+    });
+    next.addEventListener('error', () => {
+      URL.revokeObjectURL(source);
+      announcement.textContent = 'Файл не удалось открыть.';
+    });
+    next.src = source;
+  });
+
+  canvas.addEventListener('click', (event) => {
+    if (!shownImage) return;
+    const frame = canvas.getBoundingClientRect();
+    const point = {
+      x: (event.clientX - frame.left) * canvas.width / frame.width,
+      y: (event.clientY - frame.top) * canvas.height / frame.height,
+    };
+    if (pendingPoint) {
+      const length = Math.hypot(point.x - pendingPoint.x, point.y - pendingPoint.y);
+      const description = `${length.toFixed(2)} пикс.`;
+      segments.push([pendingPoint, point]);
+      const row = document.createElement('li');
+      row.textContent = description;
+      list.append(row);
+      pendingPoint = null;
+      announcement.textContent = `Последний отрезок: ${description} Для нового измерения укажите начало.`;
+    } else {
+      pendingPoint = point;
+      announcement.textContent = 'Укажите конец отрезка.';
+    }
+    redraw();
+  });
+
+  clear.addEventListener('click', reset);
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[
+  {"path": "data/plate_top_scale.png", "distance_px": 320.0, "scale_mm_px": 0.25},
+  {"path": "data/bench/box_a_top_scale.png", "distance_px": 300.0, "scale_mm_px": 0.26666666666666666},
+  {"path": "data/bench/box_a_side_scale.png", "distance_px": 240.0, "scale_mm_px": 0.3333333333333333},
+  {"path": "data/bench/box_b_top_scale.png", "distance_px": 270.0, "scale_mm_px": 0.2962962962962963},
+  {"path": "data/bench/box_b_side_scale.png", "distance_px": 250.0, "scale_mm_px": 0.32},
+  {"path": "data/bench/cylinder_a_top_scale.png", "distance_px": 360.0, "scale_mm_px": 0.2222222222222222},
+  {"path": "data/bench/cylinder_a_side_scale.png", "distance_px": 240.0, "scale_mm_px": 0.3333333333333333},
+  {"path": "data/bench/cylinder_b_top_scale.png", "distance_px": 350.0, "scale_mm_px": 0.22857142857142857},
+  {"path": "data/bench/cylinder_b_side_scale.png", "distance_px": 260.0, "scale_mm_px": 0.3076923076923077}
+]

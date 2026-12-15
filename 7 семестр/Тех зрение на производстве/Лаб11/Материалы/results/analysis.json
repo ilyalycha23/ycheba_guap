@@ -1,0 +1,133 @@
+{
+  "selected_threshold": 12,
+  "val_comparison": [
+    {
+      "folder": "val_12",
+      "T": 12,
+      "normalize": true,
+      "tp": 18,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.8571,
+      "recall": 1.0,
+      "f1": 0.9231,
+      "false_alarm_frames": 1
+    },
+    {
+      "folder": "val_24",
+      "T": 24,
+      "normalize": true,
+      "tp": 17,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.85,
+      "recall": 0.9444,
+      "f1": 0.8947,
+      "false_alarm_frames": 1
+    },
+    {
+      "folder": "val_36",
+      "T": 36,
+      "normalize": true,
+      "tp": 10,
+      "fp": 4,
+      "fn": 8,
+      "precision": 0.7143,
+      "recall": 0.5556,
+      "f1": 0.625,
+      "false_alarm_frames": 0
+    },
+    {
+      "folder": "val_raw",
+      "T": 24,
+      "normalize": false,
+      "tp": 16,
+      "fp": 7,
+      "fn": 2,
+      "precision": 0.6957,
+      "recall": 0.8889,
+      "f1": 0.7805,
+      "false_alarm_frames": 2
+    }
+  ],
+  "examples": {
+    "offset_image": "val_018.png",
+    "glare_image": "val_013.png",
+    "dual_defect_test": "test_008.png",
+    "classification_error": "test_010.png"
+  },
+  "test_metrics": {
+    "split": "test",
+    "threshold": "12",
+    "normalized": "1",
+    "frames": "36",
+    "reference_defects": "32",
+    "tp": "32",
+    "fp": "5",
+    "fn": "0",
+    "precision": "0.8649",
+    "recall": "1.0",
+    "f1": "0.9275",
+    "class_accuracy_matched": "0.9688",
+    "good_frames": "8",
+    "false_alarm_frames": "0"
+  },
+  "dual_defects": [
+    {
+      "image": "test_008.png",
+      "id": "1",
+      "predicted_class": "pit",
+      "u1": "96",
+      "v1": "78",
+      "u2": "104",
+      "v2": "82",
+      "uc": "99.89",
+      "vc": "80.03",
+      "area_px": "38",
+      "area_mm2": "1.52",
+      "length_px": "9.03",
+      "length_mm": "1.81",
+      "reference_id": "1",
+      "reference_class": "pit",
+      "iou": "0.8158"
+    },
+    {
+      "image": "test_008.png",
+      "id": "2",
+      "predicted_class": "pit",
+      "u1": "208",
+      "v1": "108",
+      "u2": "222",
+      "v2": "123",
+      "uc": "214.99",
+      "vc": "115.1",
+      "area_px": "186",
+      "area_mm2": "7.44",
+      "length_px": "16.25",
+      "length_mm": "3.25",
+      "reference_id": "2",
+      "reference_class": "pit",
+      "iou": "0.9301"
+    }
+  ],
+  "error_defect": [
+    {
+      "image": "test_010.png",
+      "id": "1",
+      "predicted_class": "stain",
+      "u1": "245",
+      "v1": "58",
+      "u2": "255",
+      "v2": "66",
+      "uc": "250.0",
+      "vc": "62.0",
+      "area_px": "67",
+      "area_mm2": "2.68",
+      "length_px": "11.0",
+      "length_mm": "2.2",
+      "reference_id": "1",
+      "reference_class": "pit",
+      "iou": "1.0"
+    }
+  ]
+}

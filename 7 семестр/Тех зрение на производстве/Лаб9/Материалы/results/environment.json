@@ -1,0 +1,15 @@
+{
+  "python": "3.12.10",
+  "python_executable": "C:\\Users\\ilyal\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "os": "Windows-11-10.0.26300-SP0",
+  "opencv": "5.0.0",
+  "numpy": "2.5.4",
+  "zxing_cpp": "3.2.2",
+  "pytesseract": "0.3.13",
+  "tesseract": "5.4.0.20240606",
+  "tesseract_executable": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+  "languages": [
+    "eng",
+    "osd"
+  ]
+}

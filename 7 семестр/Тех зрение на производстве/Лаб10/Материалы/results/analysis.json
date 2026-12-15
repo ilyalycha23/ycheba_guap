@@ -1,0 +1,432 @@
+{
+  "plate": {
+    "length_mm": {
+      "measured": 126.2503,
+      "reference": 126.0,
+      "abs": 0.25029999999999575,
+      "rel_pct": 0.19865079365079027
+    },
+    "width_mm": {
+      "measured": 62.33736,
+      "reference": 62.0,
+      "abs": 0.3373599999999968,
+      "rel_pct": 0.5441290322580593
+    },
+    "angle_deg": {
+      "measured": 18.03429,
+      "reference": 18.0,
+      "abs": 0.0342899999999986,
+      "rel_pct": 0.19049999999999223
+    },
+    "hole1_d_mm": {
+      "measured": 18.15297,
+      "reference": 18.0,
+      "abs": 0.15296999999999983,
+      "rel_pct": 0.8498333333333323
+    },
+    "hole2_d_mm": {
+      "measured": 13.99429,
+      "reference": 14.0,
+      "abs": 0.005710000000000548,
+      "rel_pct": 0.0407857142857182
+    },
+    "center_distance_mm": {
+      "measured": 62.04287,
+      "reference": 62.0,
+      "abs": 0.04287000000000063,
+      "rel_pct": 0.0691451612903236
+    },
+    "center_distance_manual_mm": 62.0428721262322
+  },
+  "threshold_cylinders": [
+    {
+      "object_id": 1,
+      "area_120": 21.6196,
+      "area_135": 28.685,
+      "volume_120": 64.42,
+      "volume_135": 111.0214,
+      "angle_120": 66.8014
+    },
+    {
+      "object_id": 2,
+      "area_120": 18.8724,
+      "area_135": 23.5137,
+      "volume_120": 49.5617,
+      "volume_135": 75.4044,
+      "angle_120": -36.3844
+    },
+    {
+      "object_id": 3,
+      "area_120": 19.8979,
+      "area_135": 24.5706,
+      "volume_120": 54.3527,
+      "volume_135": 85.2467,
+      "angle_120": -59.4208
+    },
+    {
+      "object_id": 4,
+      "area_120": 21.0237,
+      "area_135": 26.8034,
+      "volume_120": 59.9506,
+      "volume_135": 97.0606,
+      "angle_120": 27.1811
+    }
+  ],
+  "center_checks": {
+    "ball1": {
+      "uc_manual": 1449.5,
+      "vc_manual": 364.5,
+      "uc_csv": 1449.5,
+      "vc_csv": 364.5
+    },
+    "cylinder1": {
+      "uc_manual": 515.5,
+      "vc_manual": 172.5,
+      "uc_csv": 515.5,
+      "vc_csv": 172.5
+    }
+  },
+  "bench": {
+    "box_a": {
+      "measured": {
+        "length_mm": 112.37328,
+        "width_mm": 68.40385,
+        "height_mm": 61.33333,
+        "volume_cm3": 471.45493,
+        "x_mm": -8.0,
+        "y_mm": -1.33333,
+        "z_mm": 61.33333,
+        "xr_mm": 501.33333,
+        "yr_mm": 142.0,
+        "zr_mm": 81.33333,
+        "theta_robot_deg": 67.94894,
+        "angle_deg": 22.05106
+      },
+      "reference": {
+        "length_mm": 112.0,
+        "width_mm": 68.0,
+        "height_mm": 46.0,
+        "volume_cm3": 350.336,
+        "x_mm": -8.0,
+        "y_mm": -1.33333,
+        "z_mm": 46.0,
+        "xr_mm": 501.33333,
+        "yr_mm": 142.0,
+        "zr_mm": 66.0,
+        "theta_robot_deg": 68.0,
+        "angle_deg": 22.0
+      },
+      "delta": {
+        "length_mm": {
+          "abs": 0.37327999999999406,
+          "rel_pct": 0.33328571428570897
+        },
+        "width_mm": {
+          "abs": 0.4038500000000056,
+          "rel_pct": 0.5938970588235376
+        },
+        "height_mm": {
+          "abs": 15.333329999999997,
+          "rel_pct": 33.33332608695651
+        },
+        "volume_cm3": {
+          "abs": 121.11892999999998,
+          "rel_pct": 34.572219240957246
+        },
+        "x_mm": {
+          "abs": 0.0,
+          "rel_pct": -0.0
+        },
+        "y_mm": {
+          "abs": 0.0,
+          "rel_pct": -0.0
+        },
+        "z_mm": {
+          "abs": 15.333329999999997,
+          "rel_pct": 33.33332608695651
+        },
+        "xr_mm": {
+          "abs": 0.0,
+          "rel_pct": 0.0
+        },
+        "yr_mm": {
+          "abs": 0.0,
+          "rel_pct": 0.0
+        },
+        "zr_mm": {
+          "abs": 15.333330000000004,
+          "rel_pct": 23.232318181818187
+        },
+        "theta_robot_deg": {
+          "abs": 0.05106000000000677,
+          "rel_pct": 0.0750882352941276
+        },
+        "angle_deg": {
+          "abs": 0.05105999999999966,
+          "rel_pct": 0.23209090909090754
+        }
+      }
+    },
+    "box_b": {
+      "measured": {
+        "length_mm": 112.43839,
+        "width_mm": 68.45426,
+        "height_mm": 61.44,
+        "volume_cm3": 472.89676,
+        "x_mm": 9.77778,
+        "y_mm": 3.11111,
+        "z_mm": 61.44,
+        "xr_mm": 496.88889,
+        "yr_mm": 159.77778,
+        "zr_mm": 81.44,
+        "theta_robot_deg": -56.97613,
+        "angle_deg": -33.02387
+      },
+      "reference": {
+        "length_mm": 112.0,
+        "width_mm": 68.0,
+        "height_mm": 46.0,
+        "volume_cm3": 350.336,
+        "x_mm": 9.77778,
+        "y_mm": 2.96296,
+        "z_mm": 46.0,
+        "xr_mm": 497.03704,
+        "yr_mm": 159.77778,
+        "zr_mm": 66.0,
+        "theta_robot_deg": -57.0,
+        "angle_deg": -33.0
+      },
+      "delta": {
+        "length_mm": {
+          "abs": 0.4383899999999983,
+          "rel_pct": 0.3914196428571413
+        },
+        "width_mm": {
+          "abs": 0.454260000000005,
+          "rel_pct": 0.6680294117647132
+        },
+        "height_mm": {
+          "abs": 15.439999999999998,
+          "rel_pct": 33.565217391304344
+        },
+        "volume_cm3": {
+          "abs": 122.56075999999996,
+          "rel_pct": 34.98377557544756
+        },
+        "x_mm": {
+          "abs": 0.0,
+          "rel_pct": 0.0
+        },
+        "y_mm": {
+          "abs": 0.14815000000000023,
+          "rel_pct": 5.000067500067508
+        },
+        "z_mm": {
+          "abs": 15.439999999999998,
+          "rel_pct": 33.565217391304344
+        },
+        "xr_mm": {
+          "abs": 0.1481499999999869,
+          "rel_pct": 0.029806631715009992
+        },
+        "yr_mm": {
+          "abs": 0.0,
+          "rel_pct": 0.0
+        },
+        "zr_mm": {
+          "abs": 15.439999999999998,
+          "rel_pct": 23.39393939393939
+        },
+        "theta_robot_deg": {
+          "abs": 0.02387000000000228,
+          "rel_pct": -0.041877192982460135
+        },
+        "angle_deg": {
+          "abs": 0.02387000000000228,
+          "rel_pct": -0.07233333333334024
+        }
+      }
+    },
+    "cylinder_a": {
+      "measured": {
+        "diameter_mm": 67.96507,
+        "height_mm": 101.33333,
+        "volume_cm3": 367.63233,
+        "x_mm": -10.11111,
+        "y_mm": 5.0,
+        "z_mm": 101.33333,
+        "xr_mm": 495.0,
+        "yr_mm": 139.88889,
+        "zr_mm": 121.33333
+      },
+      "reference": {
+        "diameter_mm": 68.0,
+        "height_mm": 76.0,
+        "volume_cm3": 276.00776,
+        "x_mm": -10.0,
+        "y_mm": 4.88889,
+        "z_mm": 76.0,
+        "xr_mm": 495.11111,
+        "yr_mm": 140.0,
+        "zr_mm": 96.0
+      },
+      "delta": {
+        "diameter_mm": {
+          "abs": 0.03493000000000279,
+          "rel_pct": 0.05136764705882763
+        },
+        "height_mm": {
+          "abs": 25.333330000000004,
+          "rel_pct": 33.33332894736843
+        },
+        "volume_cm3": {
+          "abs": 91.62457,
+          "rel_pct": 33.19637462367
+        },
+        "x_mm": {
+          "abs": 0.11111000000000004,
+          "rel_pct": -1.1111000000000004
+        },
+        "y_mm": {
+          "abs": 0.11111000000000004,
+          "rel_pct": 2.2727040289309035
+        },
+        "z_mm": {
+          "abs": 25.333330000000004,
+          "rel_pct": 33.33332894736843
+        },
+        "xr_mm": {
+          "abs": 0.11110999999999649,
+          "rel_pct": 0.022441427339410035
+        },
+        "yr_mm": {
+          "abs": 0.11110999999999649,
+          "rel_pct": 0.07936428571428321
+        },
+        "zr_mm": {
+          "abs": 25.333330000000004,
+          "rel_pct": 26.38888541666667
+        }
+      }
+    },
+    "cylinder_b": {
+      "measured": {
+        "diameter_mm": 68.00506,
+        "height_mm": 101.23077,
+        "volume_cm3": 367.69263,
+        "x_mm": 10.05714,
+        "y_mm": -5.37143,
+        "z_mm": 101.23077,
+        "xr_mm": 505.37143,
+        "yr_mm": 160.05714,
+        "zr_mm": 121.23077
+      },
+      "reference": {
+        "diameter_mm": 68.0,
+        "height_mm": 76.0,
+        "volume_cm3": 276.00776,
+        "x_mm": 10.05714,
+        "y_mm": -5.48571,
+        "z_mm": 76.0,
+        "xr_mm": 505.48571,
+        "yr_mm": 160.05714,
+        "zr_mm": 96.0
+      },
+      "delta": {
+        "diameter_mm": {
+          "abs": 0.0050600000000002865,
+          "rel_pct": 0.0074411764705886565
+        },
+        "height_mm": {
+          "abs": 25.230770000000007,
+          "rel_pct": 33.19838157894738
+        },
+        "volume_cm3": {
+          "abs": 91.68486999999999,
+          "rel_pct": 33.218221835502014
+        },
+        "x_mm": {
+          "abs": 0.0,
+          "rel_pct": 0.0
+        },
+        "y_mm": {
+          "abs": 0.11427999999999994,
+          "rel_pct": -2.0832307941907233
+        },
+        "z_mm": {
+          "abs": 25.230770000000007,
+          "rel_pct": 33.19838157894738
+        },
+        "xr_mm": {
+          "abs": 0.11428000000000793,
+          "rel_pct": 0.022607958590957582
+        },
+        "yr_mm": {
+          "abs": 0.0,
+          "rel_pct": 0.0
+        },
+        "zr_mm": {
+          "abs": 25.230770000000007,
+          "rel_pct": 26.28205208333334
+        }
+      }
+    }
+  },
+  "scales": [
+    {
+      "path": "data/plate_top_scale.png",
+      "distance_px": 320.0,
+      "scale_mm_px": 0.25
+    },
+    {
+      "path": "data/bench/box_a_top_scale.png",
+      "distance_px": 300.0,
+      "scale_mm_px": 0.26666666666666666
+    },
+    {
+      "path": "data/bench/box_a_side_scale.png",
+      "distance_px": 240.0,
+      "scale_mm_px": 0.3333333333333333
+    },
+    {
+      "path": "data/bench/box_b_top_scale.png",
+      "distance_px": 270.0,
+      "scale_mm_px": 0.2962962962962963
+    },
+    {
+      "path": "data/bench/box_b_side_scale.png",
+      "distance_px": 250.0,
+      "scale_mm_px": 0.32
+    },
+    {
+      "path": "data/bench/cylinder_a_top_scale.png",
+      "distance_px": 360.0,
+      "scale_mm_px": 0.2222222222222222
+    },
+    {
+      "path": "data/bench/cylinder_a_side_scale.png",
+      "distance_px": 240.0,
+      "scale_mm_px": 0.3333333333333333
+    },
+    {
+      "path": "data/bench/cylinder_b_top_scale.png",
+      "distance_px": 350.0,
+      "scale_mm_px": 0.22857142857142856
+    },
+    {
+      "path": "data/bench/cylinder_b_side_scale.png",
+      "distance_px": 260.0,
+      "scale_mm_px": 0.3076923076923077
+    }
+  ],
+  "manual_robot_box_a": {
+    "uc": 300,
+    "vc": 230,
+    "top_scale": 0.26666666666666666,
+    "origin_u": 330,
+    "origin_v": 225,
+    "X": -8.0,
+    "Y": -1.3333333333333333,
+    "note": "Сверка с xr_mm, yr_mm в measurements.csv"
+  }
+}

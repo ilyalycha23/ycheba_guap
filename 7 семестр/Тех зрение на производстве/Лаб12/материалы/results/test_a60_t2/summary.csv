@@ -1,0 +1,11 @@
+image_id,scenario,labels,detections,tp,fp,fn,decision
+12100000,defective,7,1,1,0,6,deviation_detected
+12100001,defective,7,3,3,0,4,deviation_detected
+12100002,defective,8,3,3,0,5,deviation_detected
+12100003,defective,7,27,5,22,2,deviation_detected
+13000000,defective,7,9,2,7,5,deviation_detected
+13000001,defective,8,3,3,0,5,deviation_detected
+13000002,defective,10,3,3,0,7,deviation_detected
+13000003,defective,9,3,3,0,6,deviation_detected
+control_12100004,control,0,0,0,0,0,no_deviation_detected
+control_13000004,control,0,0,0,0,0,no_deviation_detected

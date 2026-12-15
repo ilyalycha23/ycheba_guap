@@ -1,0 +1,41 @@
+﻿id,file,split,group,code_expected,text_expected,ocr_x,ocr_y,ocr_w,ocr_h,code_x,code_y,code_w,code_h
+val_00,images/val_00.png,val,QR,P0101-L01,PART-0101 LOT-01,30,330,740,70,30,20,740,290
+val_01,images/val_01.png,val,Code128,P0102-L02,PART-0102 LOT-02,30,330,740,70,30,20,740,290
+val_02,images/val_02.png,val,QR,P0103-L03,PART-0103 LOT-03,30,330,740,70,30,20,740,290
+val_03,images/val_03.png,val,Code128,P0104-L04,PART-0104 LOT-04,30,330,740,70,30,20,740,290
+val_04,images/val_04.png,val,QR,P0105-L05,PART-0105 LOT-05,30,330,740,70,30,20,740,290
+val_05,images/val_05.png,val,Code128,P0106-L06,PART-0106 LOT-06,30,330,740,70,30,20,740,290
+val_06,images/val_06.png,val,QR,P0107-L07,PART-0107 LOT-07,30,330,740,70,30,20,740,290
+val_07,images/val_07.png,val,Code128,P0108-L08,PART-0108 LOT-08,30,330,740,70,30,20,740,290
+val_08,images/val_08.png,val,QR,P0109-L09,PART-0109 LOT-09,30,330,740,70,30,20,740,290
+val_09,images/val_09.png,val,Code128,P0110-L00,PART-0110 LOT-00,30,330,740,70,30,20,740,290
+val_10,images/val_10.png,val,negative,,,30,330,740,70,30,20,740,290
+val_11,images/val_11.png,val,negative,,,30,330,740,70,30,20,740,290
+val_12,images/val_12.png,val,negative,,,30,330,740,70,30,20,740,290
+val_13,images/val_13.png,val,negative,,,30,330,740,70,30,20,740,290
+val_14,images/val_14.png,val,negative,,,30,330,740,70,30,20,740,290
+test_00,images/test_00.png,test,QR,P0201-L01,PART-0201 LOT-01,30,330,740,70,30,20,740,290
+test_01,images/test_01.png,test,Code128,P0202-L02,PART-0202 LOT-02,30,330,740,70,30,20,740,290
+test_02,images/test_02.png,test,QR,P0203-L03,PART-0203 LOT-03,30,330,740,70,30,20,740,290
+test_03,images/test_03.png,test,Code128,P0204-L04,PART-0204 LOT-04,30,330,740,70,30,20,740,290
+test_04,images/test_04.png,test,QR,P0205-L05,PART-0205 LOT-05,30,330,740,70,30,20,740,290
+test_05,images/test_05.png,test,Code128,P0206-L06,PART-0206 LOT-06,30,330,740,70,30,20,740,290
+test_06,images/test_06.png,test,QR,P0207-L07,PART-0207 LOT-07,30,330,740,70,30,20,740,290
+test_07,images/test_07.png,test,Code128,P0208-L08,PART-0208 LOT-08,30,330,740,70,30,20,740,290
+test_08,images/test_08.png,test,QR,P0209-L09,PART-0209 LOT-09,30,330,740,70,30,20,740,290
+test_09,images/test_09.png,test,Code128,P0210-L00,PART-0210 LOT-00,30,330,740,70,30,20,740,290
+test_10,images/test_10.png,test,QR,P0211-L01,PART-0211 LOT-01,30,330,740,70,30,20,740,290
+test_11,images/test_11.png,test,Code128,P0212-L02,PART-0212 LOT-02,30,330,740,70,30,20,740,290
+test_12,images/test_12.png,test,QR,P0213-L03,PART-0213 LOT-03,30,330,740,70,30,20,740,290
+test_13,images/test_13.png,test,Code128,P0214-L04,PART-0214 LOT-04,30,330,740,70,30,20,740,290
+test_14,images/test_14.png,test,QR,P0215-L05,PART-0215 LOT-05,30,330,740,70,30,20,740,290
+test_15,images/test_15.png,test,Code128,P0216-L06,PART-0216 LOT-06,30,330,740,70,30,20,740,290
+test_16,images/test_16.png,test,QR,P0217-L07,PART-0217 LOT-07,30,330,740,70,30,20,740,290
+test_17,images/test_17.png,test,Code128,P0218-L08,PART-0218 LOT-08,30,330,740,70,30,20,740,290
+test_18,images/test_18.png,test,QR,P0219-L09,PART-0219 LOT-09,30,330,740,70,30,20,740,290
+test_19,images/test_19.png,test,Code128,P0220-L00,PART-0220 LOT-00,30,330,740,70,30,20,740,290
+test_20,images/test_20.png,test,negative,,,30,330,740,70,30,20,740,290
+test_21,images/test_21.png,test,negative,,,30,330,740,70,30,20,740,290
+test_22,images/test_22.png,test,negative,,,30,330,740,70,30,20,740,290
+test_23,images/test_23.png,test,negative,,,30,330,740,70,30,20,740,290
+test_24,images/test_24.png,test,negative,,,30,330,740,70,30,20,740,290

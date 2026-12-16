@@ -1,0 +1,6 @@
+[browser]
+gatherUsageStats = false
+server.headless = false
+
+[client]
+showErrorDetails = true

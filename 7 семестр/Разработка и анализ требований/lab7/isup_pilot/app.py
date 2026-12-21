@@ -52,6 +52,13 @@ def show_sql(log: list[str]) -> None:
             st.code("\n".join(log), language="sql")
 
 
+def show_result(res) -> None:
+    if res.ok:
+        st.success(res.message)
+    else:
+        st.error(res.message)
+
+
 def payments_table(statuses: list[str] | None = None) -> None:
     rows, read_log = list_payments(statuses)
     if not rows:
@@ -117,7 +124,7 @@ def ui_accountant() -> None:
         if st.button("Сохранить", type="primary"):
             res = create_payment(user(), kid, basis, amount, dds, cfo)
             st.session_state.sql_log = res.sql_log
-            st.success(res.message) if res.ok else st.error(res.message)
+            show_result(res)
         show_sql(st.session_state.sql_log)
         st.markdown("**Список после сохранения (чтение из БД):**")
         payments_table(["на согласовании", "к оплате", "отклонён", "оплачен"])
@@ -149,7 +156,7 @@ def ui_accountant() -> None:
         if st.button("Сопоставить") and pay_id != "—":
             res = create_matching(user(), sl_id, pay_id, force=force)
             show_sql(res.sql_log)
-            st.success(res.message) if res.ok else st.error(res.message)
+            show_result(res)
 
 
 def ui_approver() -> None:
@@ -164,12 +171,12 @@ def ui_approver() -> None:
         if cols[1].button("Утвердить", key=f"ok_{r['id']}"):
             res = approve_payment(user(), r["id"], "approve")
             show_sql(res.sql_log)
-            st.success(res.message) if res.ok else st.error(res.message)
+            show_result(res)
             st.rerun()
         if cols[2].button("Отклонить", key=f"no_{r['id']}"):
             res = approve_payment(user(), r["id"], "reject")
             show_sql(res.sql_log)
-            st.success(res.message) if res.ok else st.error(res.message)
+            show_result(res)
             st.rerun()
 
 
@@ -179,7 +186,7 @@ def ui_treasurer() -> None:
     if st.button("Создать реестр"):
         res = create_registry(user(), reg_n)
         show_sql(res.sql_log)
-        st.success(res.message) if res.ok else st.error(res.message)
+        show_result(res)
     regs = list_registries()
     if not regs:
         st.caption("Сначала создайте реестр.")
@@ -203,7 +210,7 @@ def ui_treasurer() -> None:
     if st.button("Включить в реестр", type="primary"):
         res = add_to_registry(user(), rid, pid)
         show_sql(res.sql_log)
-        st.success(res.message) if res.ok else st.error(res.message)
+        show_result(res)
         st.rerun()
 
 
@@ -216,7 +223,7 @@ def ui_admin() -> None:
         if st.button("Сохранить контрагента", type="primary"):
             res = create_kontagent(user(), inn, name)
             show_sql(res.sql_log)
-            st.success(res.message) if res.ok else st.error(res.message)
+            show_result(res)
         st.dataframe(
             [{"id": r["id"], "ИНН": r["inn"], "Наименование": r["name"]} for r in list_kontagents()],
             use_container_width=True,
@@ -230,12 +237,12 @@ def ui_admin() -> None:
         if st.button("Добавить статью"):
             res = create_dds(user(), code, dname)
             show_sql(res.sql_log)
-            st.success(res.message) if res.ok else st.error(res.message)
+            show_result(res)
         del_code = st.selectbox("Удалить статью", [r["code"] for r in list_dds()])
         if st.button("Удалить выбранную"):
             res = delete_dds(user(), del_code)
             show_sql(res.sql_log)
-            st.success(res.message) if res.ok else st.error(res.message)
+            show_result(res)
         st.dataframe([dict(r) for r in list_dds()], use_container_width=True, hide_index=True)
         st.caption("Удаление DDS-01 отклонится — на неё ссылается PL-246.")
 

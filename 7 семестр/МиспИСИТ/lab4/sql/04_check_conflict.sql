@@ -1,0 +1,1 @@
+SELECT office.check_conflict();

@@ -243,3 +243,81 @@
 2026-12-10 04:29:47.646 MSK [17416] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.111 s, sync=0.040 s, total=0.243 s; sync files=2, longest=0.027 s, average=0.020 s; distance=4 kB, estimate=43489 kB; lsn=0/9DA3378, redo lsn=0/9DA3320
 2026-12-10 04:34:47.651 MSK [17416] LOG:  checkpoint starting: time
 2026-12-10 04:34:47.878 MSK [17416] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.108 s, sync=0.035 s, total=0.227 s; sync files=2, longest=0.023 s, average=0.018 s; distance=4 kB, estimate=39141 kB; lsn=0/9DA4760, redo lsn=0/9DA4708
+2026-12-21 22:02:09.343 MSK [29952] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-21 22:02:09.344 MSK [29952] LOG:  listening on IPv4 address "127.0.0.1", port 5433
+2026-12-21 22:02:09.434 MSK [1604] LOG:  database system was interrupted; last known up at 2026-12-10 04:34:47 MSK
+2026-12-21 22:02:14.929 MSK [1604] LOG:  could not open file "./server.log": sharing violation
+2026-12-21 22:02:14.929 MSK [1604] DETAIL:  Continuing to retry for 30 seconds.
+2026-12-21 22:02:14.929 MSK [1604] HINT:  You might have antivirus, backup, or similar software interfering with the database system.
+2026-12-21 22:02:41.947 MSK [1604] LOG:  syncing data directory (fsync), elapsed time: 32.51 s, current path: .
+2026-12-21 22:02:41.957 MSK [1604] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-21 22:02:41.978 MSK [1604] LOG:  redo starts at 0/9DA4708
+2026-12-21 22:02:41.978 MSK [1604] LOG:  invalid record length at 0/9DA4810: expected at least 24, got 0
+2026-12-21 22:02:41.978 MSK [1604] LOG:  redo done at 0/9DA47D8 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-21 22:02:42.005 MSK [12064] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-21 22:02:42.112 MSK [12064] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.039 s, total=0.133 s; sync files=2, longest=0.024 s, average=0.020 s; distance=0 kB, estimate=0 kB; lsn=0/9DA4810, redo lsn=0/9DA4810
+2026-12-21 22:02:42.141 MSK [29952] LOG:  database system is ready to accept connections
+2026-12-21 22:04:10.769 MSK [34152] ПРЕДУПРЕЖДЕНИЕ:  уровень "wal_level" недостаточен для публикации логических изменений
+2026-12-21 22:04:10.769 MSK [34152] ПОДСКАЗКА:  Задайте для "wal_level" значение "logical" до создания подписок.
+2026-12-21 22:04:11.348 MSK [10532] ОШИБКА:  повторяющееся значение ключа нарушает ограничение уникальности "Аптека_pkey"
+2026-12-21 22:04:11.348 MSK [10532] ПОДРОБНОСТИ:  Ключ "("ID_аптеки")=(1)" уже существует.
+2026-12-21 22:04:11.348 MSK [10532] ОПЕРАТОР:  INSERT INTO pub."Аптека" ("ID_аптеки", "Название", "Адрес") VALUES (1, 'Аптека Петрова', 'Санкт-Петербург, ул. Дубль, 1');
+2026-12-21 22:04:11.433 MSK [18692] ОШИБКА:  публикация "pub_apt" уже существует
+2026-12-21 22:04:11.433 MSK [18692] ОПЕРАТОР:  CREATE PUBLICATION pub_apt FOR TABLE pub."Аптека";
+2026-12-21 22:04:19.309 MSK [26680] ОШИБКА:  публикация "pub_apt" уже существует
+2026-12-21 22:04:19.309 MSK [26680] ОПЕРАТОР:  DROP SCHEMA IF EXISTS sub CASCADE;
+	DROP SCHEMA IF EXISTS pub CASCADE;
+	CREATE SCHEMA pub;
+	CREATE SCHEMA sub;
+	
+	CREATE TABLE pub."Аптека" (
+	    "ID_аптеки" integer PRIMARY KEY,
+	    "Название" varchar(160) NOT NULL,
+	    "Адрес" varchar(200) NOT NULL
+	);
+	
+	CREATE TABLE sub."Аптека" (
+	    "ID_аптеки" integer PRIMARY KEY,
+	    "Название" varchar(160) NOT NULL,
+	    "Адрес" varchar(200) NOT NULL
+	);
+	
+	CREATE OR REPLACE FUNCTION pub.copy_apteka()
+	RETURNS trigger LANGUAGE plpgsql AS $$
+	BEGIN
+	  IF TG_OP = 'INSERT' THEN
+	    INSERT INTO sub."Аптека" ("ID_аптеки", "Название", "Адрес")
+	    VALUES (NEW."ID_аптеки", NEW."Название", NEW."Адрес");
+	    RETURN NEW;
+	  ELSIF TG_OP = 'UPDATE' THEN
+	    UPDATE sub."Аптека"
+	    SET "Название" = NEW."Название", "Адрес" = NEW."Адрес"
+	    WHERE "ID_аптеки" = NEW."ID_аптеки";
+	    RETURN NEW;
+	  ELSIF TG_OP = 'DELETE' THEN
+	    DELETE FROM sub."Аптека" WHERE "ID_аптеки" = OLD."ID_аптеки";
+	    RETURN OLD;
+	  END IF;
+	  RETURN NULL;
+	END;
+	$$;
+	
+	CREATE TRIGGER repl
+	  AFTER INSERT OR UPDATE OR DELETE ON pub."Аптека"
+	  FOR EACH ROW EXECUTE FUNCTION pub.copy_apteka();
+	
+	CREATE PUBLICATION pub_apt FOR TABLE pub."Аптека";
+2026-12-21 22:04:25.972 MSK [13616] ПРЕДУПРЕЖДЕНИЕ:  уровень "wal_level" недостаточен для публикации логических изменений
+2026-12-21 22:04:25.972 MSK [13616] ПОДСКАЗКА:  Задайте для "wal_level" значение "logical" до создания подписок.
+2026-12-21 22:04:26.398 MSK [34576] ОШИБКА:  повторяющееся значение ключа нарушает ограничение уникальности "Аптека_pkey"
+2026-12-21 22:04:26.398 MSK [34576] ПОДРОБНОСТИ:  Ключ "("ID_аптеки")=(1)" уже существует.
+2026-12-21 22:04:26.398 MSK [34576] ОПЕРАТОР:  INSERT INTO pub."Аптека" ("ID_аптеки", "Название", "Адрес") VALUES (1, 'Аптека Петрова', 'Санкт-Петербург, ул. Дубль, 1');
+2026-12-21 22:04:26.479 MSK [13512] ОШИБКА:  публикация "pub_apt" уже существует
+2026-12-21 22:04:26.479 MSK [13512] ОПЕРАТОР:  CREATE PUBLICATION pub_apt FOR TABLE pub."Аптека";
+2026-12-21 22:07:41.118 MSK [12064] LOG:  checkpoint starting: time
+2026-12-21 22:07:50.001 MSK [12064] LOG:  checkpoint complete: wrote 75 buffers (0.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=8.121 s, sync=0.671 s, total=8.883 s; sync files=58, longest=0.064 s, average=0.012 s; distance=366 kB, estimate=366 kB; lsn=0/9E00400, redo lsn=0/9E003A8
+2026-12-21 22:51:26.486 MSK [22944] ОШИБКА:  конфликт репликации: центр [Скидка на Кардиомагнил, центральная акция], узел [Скидка на Кардиомагнил, филиал №51]
+2026-12-21 22:51:26.486 MSK [22944] КОНТЕКСТ:  функция PL/pgSQL office.check_conflict(), строка 7, оператор RAISE
+2026-12-21 22:51:26.486 MSK [22944] ОПЕРАТОР:  SELECT office.check_conflict();
+2026-12-21 22:52:41.096 MSK [12064] LOG:  checkpoint starting: time
+2026-12-21 22:52:48.850 MSK [12064] LOG:  checkpoint complete: wrote 61 buffers (0.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=7.139 s, sync=0.531 s, total=7.755 s; sync files=45, longest=0.034 s, average=0.012 s; distance=282 kB, estimate=358 kB; lsn=0/9E46D28, redo lsn=0/9E46C98

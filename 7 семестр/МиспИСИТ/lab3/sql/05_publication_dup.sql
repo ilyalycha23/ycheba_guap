@@ -1,0 +1,1 @@
+CREATE PUBLICATION pub_apt FOR TABLE pub."Аптека";

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-09T16:15:52.681Z",
+  "checks": [
+    "Guest search by route and date",
+    "Real browser booking persisted",
+    "Booking survives reload",
+    "Role context dispatcher",
+    "Role context station",
+    "Role context repair",
+    "Role context superuser",
+    "320px no horizontal overflow"
+  ],
+  "errors": [],
+  "network": [
+    {
+      "url": "/api/action",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "message": "Операция выполнена",
+        "data": {
+          "id": "cf059d16-3999-4d1a-873b-0031bbf32129",
+          "trip_id": "9b135c4f-450f-9c77-f139-1f013edfb3ad",
+          "seat_id": "231ba00b-31bd-8048-ec77-bd724ad8cf9c",
+          "owner_id": "bcdf4693-b439-47e5-9682-d4fd57f4b575",
+          "passenger_name": "Анна Смирнова",
+          "price": "2900.00",
+          "channel": "online",
+          "status": "confirmed",
+          "shift_id": null,
+          "created_by": "bcdf4693-b439-47e5-9682-d4fd57f4b575",
+          "created_at": "2026-12-09T16:15:44.016Z",
+          "cancelled_at": null,
+          "boarded_at": null,
+          "boarded_by": null
+        }
+      }
+    }
+  ],
+  "booking_id": "cf059d16-3999-4d1a-873b-0031bbf32129"
+}

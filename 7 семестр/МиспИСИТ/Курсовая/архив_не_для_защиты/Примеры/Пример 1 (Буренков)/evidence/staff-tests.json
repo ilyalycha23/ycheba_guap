@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-09T16:56:54.620Z",
+  "steps": [
+    {
+      "role": "catalog",
+      "action": "station_upsert",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "catalog",
+      "action": "station_upsert",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "dispatcher",
+      "action": "route_create",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "dispatcher",
+      "action": "route_create",
+      "expected": 400,
+      "status": 400,
+      "ok": false,
+      "message": "Станции маршрута не должны повторяться"
+    },
+    {
+      "role": "catalog",
+      "action": "schema_create",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "dispatcher",
+      "action": "trip_publish",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "station",
+      "action": "service_open",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "cashier",
+      "action": "shift_open",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "cashier",
+      "action": "shift_open",
+      "expected": 409,
+      "status": 409,
+      "ok": false,
+      "message": "Запись уже существует: место, смена или объект заняты"
+    },
+    {
+      "role": "cashier",
+      "action": "draft_save",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "cashier",
+      "action": "shift_close",
+      "expected": 409,
+      "status": 409,
+      "ok": false,
+      "message": "Завершите или удалите черновики смены"
+    },
+    {
+      "role": "cashier",
+      "action": "draft_discard",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "cashier",
+      "action": "book",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "catalog",
+      "action": "fare_update",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "station",
+      "action": "service_close",
+      "expected": 409,
+      "status": 409,
+      "ok": false,
+      "message": "Сначала закройте все смены станции"
+    },
+    {
+      "role": "cashier",
+      "action": "shift_close",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "controller",
+      "action": "shift_open",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "controller",
+      "action": "board",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "controller",
+      "action": "board",
+      "expected": 409,
+      "status": 409,
+      "ok": false,
+      "message": "Посадка разрешена только один раз по действующему билету"
+    },
+    {
+      "role": "passenger",
+      "action": "cancel_booking",
+      "expected": 409,
+      "status": 409,
+      "ok": false,
+      "message": "Отменить можно только действующую бронь до отправления и посадки"
+    },
+    {
+      "role": "controller",
+      "action": "shift_close",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "catalog",
+      "action": "asset_create",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "repair",
+      "action": "repair_create",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "repair",
+      "action": "repair_close",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "repair",
+      "action": "repair_close",
+      "expected": 409,
+      "status": 409,
+      "ok": false,
+      "message": "Заявка не найдена или уже закрыта"
+    },
+    {
+      "role": "inventory",
+      "action": "inventory_create",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "inventory",
+      "action": "inventory_create",
+      "expected": 409,
+      "status": 409,
+      "ok": false,
+      "message": "Запись уже существует: место, смена или объект заняты"
+    },
+    {
+      "role": "station",
+      "action": "service_close",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "dispatcher",
+      "action": "trip_cancel",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "message": "Операция выполнена"
+    },
+    {
+      "role": "passenger",
+      "action": "book",
+      "expected": 409,
+      "status": 409,
+      "ok": false,
+      "message": "Рейс отменён или уже отправился; оформление недоступно"
+    }
+  ],
+  "completed": true
+}

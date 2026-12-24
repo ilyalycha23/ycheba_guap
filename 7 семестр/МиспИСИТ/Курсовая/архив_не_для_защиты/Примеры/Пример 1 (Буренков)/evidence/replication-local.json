@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-09T16:56:34.708Z",
+  "mode": "PostgreSQL logical replication; two isolated local clusters; not cloud replication",
+  "events": [
+    {
+      "phase": "Initial synchronization",
+      "publisher": [],
+      "subscriber": []
+    },
+    {
+      "phase": "INSERT",
+      "publisher": [
+        {
+          "code": "RPTEST",
+          "name": "Проверка репликации"
+        }
+      ],
+      "subscriber": [
+        {
+          "code": "RPTEST",
+          "name": "Проверка репликации"
+        }
+      ]
+    },
+    {
+      "phase": "UPDATE",
+      "publisher": [
+        {
+          "code": "RPTEST",
+          "name": "Изменено на издателе"
+        }
+      ],
+      "subscriber": [
+        {
+          "code": "RPTEST",
+          "name": "Изменено на издателе"
+        }
+      ]
+    },
+    {
+      "phase": "DELETE",
+      "publisher": [],
+      "subscriber": []
+    }
+  ],
+  "status": [
+    {
+      "application_name": "cw_stations_sub",
+      "state": "streaming",
+      "sent_lsn": "0/24ECFE0",
+      "write_lsn": "0/24ECFE0",
+      "flush_lsn": "0/24ECB38",
+      "replay_lsn": "0/24ECFE0"
+    }
+  ]
+}

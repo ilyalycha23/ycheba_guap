@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {origin,destination} from '../src/lib/format.ts';
+test('Старый билет сохраняет названия станций из снимка рейса',()=>{const trip={departure_station_id:'a',arrival_station_id:'b',stops:[{station_id:'a',name:'Исходная А'},{station_id:'b',name:'Исходная Б'}]};const stations=[{id:'a',name:'Новое имя А'},{id:'b',name:'Новое имя Б'}];assert.equal(origin(trip,stations),'Исходная А');assert.equal(destination(trip,stations),'Исходная Б');});

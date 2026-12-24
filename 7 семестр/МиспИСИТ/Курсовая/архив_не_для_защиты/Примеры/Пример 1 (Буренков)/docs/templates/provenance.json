@@ -1,0 +1,9 @@
+{
+  "source": "C:\\Users\\skvor\\OneDrive\\Desktop\\GitHub\\study-guap\\6_semester\\Web-программирование\\ЛР1\\guap_blanks\\shablon_1.dotx",
+  "sha256": "ad1acfa31adb37421dff9eae6c8d1a10388f3056436874eb575bfe1aa65becb0",
+  "retained_body_indices": "18..34 and 40 (sectPr)",
+  "package_changes": [
+    "[Content_Types].xml: dotx to docx main type",
+    "word/document.xml: retain official coursework page only"
+  ]
+}

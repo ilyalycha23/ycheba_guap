@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-09T16:16:37.466Z",
+  "run": "bf4dc72f",
+  "environment": {
+    "database": "coursework_test",
+    "host": "127.0.0.1/32",
+    "port": 55432,
+    "version": "PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit"
+  },
+  "mode": "Real local PostgreSQL; service + local HTTP; local Auth identity fixtures only",
+  "results": [
+    {
+      "name": "seed повторяем: 30 дат одного номера, снимки остановок и 24 места без дублей",
+      "passed": true
+    },
+    {
+      "name": "FK/CHECK и частичный UNIQUE реально отклоняют несогласованные записи",
+      "passed": true
+    },
+    {
+      "name": "права и владение: подмена роли, владельца/тарифа, чужая отмена запрещены",
+      "passed": true
+    },
+    {
+      "name": "отмена рейса сохраняет собственный контекст, скрывает чужие места истории",
+      "passed": true
+    },
+    {
+      "name": "прошедший опубликованный рейс виден только владельцу брони, место недоступно",
+      "passed": true
+    },
+    {
+      "name": "тариф фиксируется в билете, изменение справочника не меняет снимок рейса",
+      "passed": true
+    },
+    {
+      "name": "ошибка публикации и FK после INSERT откатывают объект и аудит",
+      "passed": true
+    },
+    {
+      "name": "аудит сохраняет реального пользователя/контекст и старое/новое состояние",
+      "passed": true
+    },
+    {
+      "name": "10 пар конкурентных оформлений: одна успешная бронь и один отказ в каждой",
+      "passed": true
+    },
+    {
+      "name": "два сеанса: продажа перед отменой коммитится, затем билет становится trip_cancelled",
+      "passed": true
+    },
+    {
+      "name": "два сеанса: отмена перед продажей блокирует второй сеанс и запрещает бронь",
+      "passed": true
+    },
+    {
+      "name": "служба/смена/черновик: запреты закрытия и атомарный rollback продажи",
+      "passed": true
+    },
+    {
+      "name": "посадка однажды; возврат после посадки и чужой рейс отклоняются",
+      "passed": true
+    },
+    {
+      "name": "ремонт и инвентаризация: права, вычисленное расхождение, уникальность дня/объекта",
+      "passed": true
+    },
+    {
+      "name": "private schema: RLS таблиц включён, PUBLIC не имеет TABLE/EXECUTE прав",
+      "passed": true
+    },
+    {
+      "name": "неизвестные команды и некорректное место дают 400, не внутреннюю ошибку",
+      "passed": true
+    },
+    {
+      "name": "HTTP с настоящим PG: занятое место → 409, BUSINESS_RULE и русское объяснение",
+      "passed": true
+    },
+    {
+      "name": "20 локальных HTTP-запросов bootstrap: p95 измерен на настоящем PostgreSQL",
+      "passed": true
+    },
+    {
+      "name": "historical shift: pending blocks close; discard/close work after midnight; sales still require current shift",
+      "passed": true
+    },
+    {
+      "name": "staff visibility: cashier sees only own shift tickets; controller sees station tickets with minimal fields",
+      "passed": true
+    },
+    {
+      "name": "public search: SQL filters, Moscow midnight range, unavailable trips and invalid parameters",
+      "passed": true
+    }
+  ],
+  "benchmark": {
+    "requests": 20,
+    "p95Ms": 16.293100000000095,
+    "maxMs": 18.712699999999813,
+    "durationsMs": [
+      10.967000000000098,
+      9.011600000000044,
+      15.216200000000072,
+      12.087500000000091,
+      18.712699999999813,
+      4.4328999999997905,
+      11.453700000000026,
+      15.9849999999999,
+      5.946899999999914,
+      9.479500000000144,
+      14.308199999999943,
+      16.07159999999999,
+      14.880699999999933,
+      15.186699999999973,
+      15.228799999999865,
+      15.051300000000083,
+      4.903099999999995,
+      4.701999999999998,
+      5.5896999999999935,
+      16.293100000000095
+    ],
+    "mode": "Loopback HTTP + local PostgreSQL; guest bootstrap; excludes Supabase/network/auth latency"
+  },
+  "cleanupErrors": [],
+  "retainedHistory": "Only namespaced test fixtures; future test trips cancelled; no schema reset, no public/auth access"
+}

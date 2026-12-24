@@ -1,0 +1,85 @@
+ИСУП — где что лежит и как связано (для защиты курсовой)
+============================================================
+
+КАК ВСЁ ЗАПУСКАЕТСЯ
+  Запустить_курсовую.cmd  →  launch_course.ps1  →  install_db.ps1 (БД)  →  node server.js (сайт)
+  Открыть_базу.cmd        →  open_db.ps1 (pgAdmin, порт 55441, схема isup)
+  Браузер: http://127.0.0.1:4319
+  PostgreSQL: 127.0.0.1:55441, база isup, схема isup, пользователь postgres, пароль пустой
+  Данные кластера БД: папка _pgdata\
+
+СЛОИ ПРИЛОЖЕНИЯ (трёхзвенка)
+  1) Клиент — app\public\app.js + index.html (экраны, кнопки, запросы к API)
+  2) Сервер — app\server.js (Express, проверка ролей, вызов функций PostgreSQL)
+  3) БД     — sql\01_schema.sql (таблицы), sql\02_routines.sql (бизнес-правила)
+
+ЦЕПОЧКА UC (где искать в коде)
+  UC-1 Регистрация платежа
+    Экран: app.js → registerView(), форма #pay-form
+    API:   server.js → POST /api/payments
+    БД:    register_payment() в sql\02_routines.sql, таблицы payment, attachment
+
+  UC-2 Согласование
+    Экран: app.js → tasksView(), кнопки data-approve / data-reject
+    API:   server.js → POST /api/tasks/:id/decide
+    БД:    decide_payment(), таблицы approval_task, approval_level, approval_route
+
+  UC-3 Реестр в банк
+    Экран: app.js → registryView(), форма #reg-form
+    API:   server.js → POST /api/registry/send
+    БД:    create_and_send_registry(), registry, registry_line → статус payment = sent
+
+  UC-4 Сверка с выпиской
+    Экран: app.js → matchView(), matchLine()
+    API:   server.js → POST /api/match
+    БД:    match_statement_line(), statement_line, matching
+
+  UC-5 Отчёт ДДС
+    Экран: app.js → reportView()
+    API:   server.js → GET /api/report/dds
+    БД:    dds_report()
+
+  UC-6 Справочники и аудит
+    Экран: app.js → dictsView(), auditView()
+    API:   server.js → POST /api/counterparties, deactivate
+    БД:    counterparty, audit_log, deactivate_counterparty()
+
+СТАТУСЫ ПЛАТЕЖА (таблица payment, поле status)
+  draft → approval → to_pay → sent → executed
+  rejected — отклонён на согласовании
+
+РОЛИ (таблицы role, user_role, app_user)
+  accountant — бухгалтер (регистрация, сверка)
+  approver   — согласующий
+  treasurer  — казначей (реестр)
+  chief      — главбух (сверка при расхождении сумм)
+  financier  — отчёты ДДС
+  admin      — справочник контрагентов
+
+КЛЮЧЕВЫЕ ТАБЛИЦЫ (sql\01_schema.sql)
+  payment, approval_task, registry, registry_line
+  bank_statement, statement_line, matching
+  counterparty, cashflow_item, cfo, audit_log
+
+ОДИН ЗАПРОС НА ЗАГРУЗКУ ЭКРАНА
+  app.js → load() → GET /api/bootstrap
+  server.js собирает все SELECT из isup.* разом
+
+АВТОРИЗАЦИЯ
+  server.js: /api/login вызывает isup.authenticate() (bcrypt в БД)
+  Сессия в памяти Node (Map sessions) + cookie isup_session
+
+ФАЙЛЫ sql\ (у каждого есть шапка-комментарий)
+  01_schema.sql      — таблицы, CHECK, индекс уникальности basis+amount
+  02_routines.sql    — все функции UC и триггеры (подписаны перед CREATE FUNCTION)
+  02b_search_path.sql — search_path у функций
+  03_seed.sql        — роли, пользователи, демо-платежи PL-*, выписка
+  04_indexes.sql     — индексы для ускорения
+  05_replication.sql, 05b_subscription.sql, 06_replication_check.sql — репликация
+  07_index_measure.sql — EXPLAIN до/после индекса (нагрузочный тест)
+
+В app\server.js и app\public\app.js перед каждой function / маршрутом — комментарий «зачем».
+
+Если препод спрашивает «где правило X» — почти всегда sql\02_routines.sql.
+Если «где кнопка / экран» — app\public\app.js.
+Если «как попадает в базу» — app\server.js (маршрут /api/...).

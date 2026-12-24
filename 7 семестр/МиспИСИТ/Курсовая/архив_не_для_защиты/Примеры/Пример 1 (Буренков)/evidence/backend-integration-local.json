@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-09T16:56:36.662Z",
+  "run": "45f209fa",
+  "environment": {
+    "database": "coursework_test",
+    "host": "127.0.0.1/32",
+    "port": 55432,
+    "version": "PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit"
+  },
+  "mode": "Real local PostgreSQL; service + local HTTP; local Auth identity fixtures only",
+  "results": [
+    {
+      "name": "seed повторяем: 30 дат одного номера, снимки остановок и 24 места без дублей",
+      "passed": true
+    },
+    {
+      "name": "FK/CHECK и частичный UNIQUE реально отклоняют несогласованные записи",
+      "passed": true
+    },
+    {
+      "name": "права и владение: подмена роли, владельца/тарифа, чужая отмена запрещены",
+      "passed": true
+    },
+    {
+      "name": "отмена рейса сохраняет собственный контекст, скрывает чужие места истории",
+      "passed": true
+    },
+    {
+      "name": "прошедший опубликованный рейс виден только владельцу брони, место недоступно",
+      "passed": true
+    },
+    {
+      "name": "тариф фиксируется в билете, изменение справочника не меняет снимок рейса",
+      "passed": true
+    },
+    {
+      "name": "ошибка публикации и FK после INSERT откатывают объект и аудит",
+      "passed": true
+    },
+    {
+      "name": "аудит сохраняет реального пользователя/контекст и старое/новое состояние",
+      "passed": true
+    },
+    {
+      "name": "10 пар конкурентных оформлений: одна успешная бронь и один отказ в каждой",
+      "passed": true
+    },
+    {
+      "name": "два сеанса: продажа перед отменой коммитится, затем билет становится trip_cancelled",
+      "passed": true
+    },
+    {
+      "name": "два сеанса: отмена перед продажей блокирует второй сеанс и запрещает бронь",
+      "passed": true
+    },
+    {
+      "name": "служба/смена/черновик: запреты закрытия и атомарный rollback продажи",
+      "passed": true
+    },
+    {
+      "name": "посадка однажды; возврат после посадки и чужой рейс отклоняются",
+      "passed": true
+    },
+    {
+      "name": "ремонт и инвентаризация: права, вычисленное расхождение, уникальность дня/объекта",
+      "passed": true
+    },
+    {
+      "name": "private schema: RLS таблиц включён, PUBLIC не имеет TABLE/EXECUTE прав",
+      "passed": true
+    },
+    {
+      "name": "неизвестные команды и некорректное место дают 400, не внутреннюю ошибку",
+      "passed": true
+    },
+    {
+      "name": "HTTP с настоящим PG: занятое место → 409, BUSINESS_RULE и русское объяснение",
+      "passed": true
+    },
+    {
+      "name": "20 локальных HTTP-запросов bootstrap: p95 измерен на настоящем PostgreSQL",
+      "passed": true
+    },
+    {
+      "name": "historical shift: pending blocks close; discard/close work after midnight; sales still require current shift",
+      "passed": true
+    },
+    {
+      "name": "staff visibility: cashier sees only own shift tickets; controller sees station tickets with minimal fields",
+      "passed": true
+    },
+    {
+      "name": "public search: SQL filters, Moscow midnight range, unavailable trips and invalid parameters",
+      "passed": true
+    }
+  ],
+  "benchmark": {
+    "requests": 20,
+    "p95Ms": 17.636400000000094,
+    "maxMs": 18.200400000000172,
+    "durationsMs": [
+      8,
+      18.200400000000172,
+      15.3442,
+      14.575399999999945,
+      17.636400000000094,
+      11.358399999999847,
+      15.58439999999996,
+      16.250800000000027,
+      15.342599999999948,
+      15.91450000000009,
+      14.018699999999853,
+      15.718499999999949,
+      16.125099999999975,
+      13.613100000000031,
+      15.720599999999877,
+      15.046399999999949,
+      15.309200000000146,
+      15.473899999999958,
+      15.730199999999968,
+      16.298999999999978
+    ],
+    "mode": "Loopback HTTP + local PostgreSQL; guest bootstrap; excludes Supabase/network/auth latency"
+  },
+  "cleanupErrors": [],
+  "retainedHistory": "Only namespaced test fixtures; future test trips cancelled; no schema reset, no public/auth access"
+}

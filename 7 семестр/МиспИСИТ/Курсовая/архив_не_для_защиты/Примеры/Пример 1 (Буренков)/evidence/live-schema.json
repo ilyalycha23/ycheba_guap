@@ -1,0 +1,596 @@
+{
+  "captured_at": "2026-12-09T17:24:47.982Z",
+  "project_ref": "uibtzlqaewszbykfwncr",
+  "schema": "coursework",
+  "source": "Supabase PostgreSQL pg_catalog; actual foreign-key constraints",
+  "tables": [
+    {
+      "name": "assets",
+      "columns": [
+        "id",
+        "station_id",
+        "code",
+        "name",
+        "quantity"
+      ]
+    },
+    {
+      "name": "audit",
+      "columns": [
+        "id",
+        "actor_id",
+        "role",
+        "action",
+        "entity",
+        "entity_id",
+        "before_data",
+        "after_data",
+        "created_at"
+      ]
+    },
+    {
+      "name": "bookings",
+      "columns": [
+        "id",
+        "trip_id",
+        "seat_id",
+        "owner_id",
+        "passenger_name",
+        "price",
+        "channel",
+        "status",
+        "shift_id",
+        "created_by",
+        "created_at",
+        "cancelled_at",
+        "boarded_at",
+        "boarded_by"
+      ]
+    },
+    {
+      "name": "drafts",
+      "columns": [
+        "id",
+        "shift_id",
+        "user_id",
+        "content",
+        "status",
+        "created_at"
+      ]
+    },
+    {
+      "name": "inventories",
+      "columns": [
+        "id",
+        "asset_id",
+        "station_id",
+        "inventory_date",
+        "expected_quantity",
+        "actual_quantity",
+        "discrepancy",
+        "notes",
+        "created_by",
+        "created_at"
+      ]
+    },
+    {
+      "name": "legacy_records",
+      "columns": [
+        "source_table",
+        "source_key",
+        "payload",
+        "imported_at"
+      ]
+    },
+    {
+      "name": "profiles",
+      "columns": [
+        "id",
+        "email",
+        "name",
+        "created_at"
+      ]
+    },
+    {
+      "name": "repairs",
+      "columns": [
+        "id",
+        "asset_id",
+        "station_id",
+        "description",
+        "status",
+        "created_by",
+        "created_at",
+        "closed_by",
+        "closed_at",
+        "resolution"
+      ]
+    },
+    {
+      "name": "route_stops",
+      "columns": [
+        "route_id",
+        "position",
+        "station_id"
+      ]
+    },
+    {
+      "name": "routes",
+      "columns": [
+        "id",
+        "name",
+        "created_at"
+      ]
+    },
+    {
+      "name": "scheme_seats",
+      "columns": [
+        "id",
+        "scheme_id",
+        "carriage",
+        "number",
+        "class"
+      ]
+    },
+    {
+      "name": "schemes",
+      "columns": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "name": "seats",
+      "columns": [
+        "id",
+        "trip_id",
+        "carriage",
+        "number",
+        "class"
+      ]
+    },
+    {
+      "name": "service_days",
+      "columns": [
+        "id",
+        "station_id",
+        "service_date",
+        "checklist",
+        "notes",
+        "opened_by",
+        "opened_at",
+        "closed_at"
+      ]
+    },
+    {
+      "name": "shifts",
+      "columns": [
+        "id",
+        "user_id",
+        "role",
+        "station_id",
+        "service_day_id",
+        "opened_at",
+        "closed_at"
+      ]
+    },
+    {
+      "name": "stations",
+      "columns": [
+        "id",
+        "code",
+        "name"
+      ]
+    },
+    {
+      "name": "trips",
+      "columns": [
+        "id",
+        "route_id",
+        "scheme_id",
+        "train_number",
+        "departure_at",
+        "arrival_at",
+        "departure_station_id",
+        "arrival_station_id",
+        "stops",
+        "status",
+        "price",
+        "cancellation_reason",
+        "created_by",
+        "created_at"
+      ]
+    },
+    {
+      "name": "user_roles",
+      "columns": [
+        "user_id",
+        "role",
+        "assigned_by",
+        "assigned_at"
+      ]
+    }
+  ],
+  "foreign_keys": [
+    {
+      "source": "assets",
+      "target": "stations",
+      "constraint_name": "assets_station_id_fkey",
+      "source_columns": [
+        "station_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "bookings",
+      "target": "profiles",
+      "constraint_name": "bookings_boarded_by_fkey",
+      "source_columns": [
+        "boarded_by"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "bookings",
+      "target": "profiles",
+      "constraint_name": "bookings_created_by_fkey",
+      "source_columns": [
+        "created_by"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "bookings",
+      "target": "profiles",
+      "constraint_name": "bookings_owner_id_fkey",
+      "source_columns": [
+        "owner_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "bookings",
+      "target": "seats",
+      "constraint_name": "bookings_seat_id_trip_id_fkey",
+      "source_columns": [
+        "seat_id",
+        "trip_id"
+      ],
+      "target_columns": [
+        "id",
+        "trip_id"
+      ]
+    },
+    {
+      "source": "bookings",
+      "target": "shifts",
+      "constraint_name": "bookings_shift_id_fkey",
+      "source_columns": [
+        "shift_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "bookings",
+      "target": "trips",
+      "constraint_name": "bookings_trip_id_fkey",
+      "source_columns": [
+        "trip_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "drafts",
+      "target": "shifts",
+      "constraint_name": "drafts_shift_id_fkey",
+      "source_columns": [
+        "shift_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "drafts",
+      "target": "profiles",
+      "constraint_name": "drafts_user_id_fkey",
+      "source_columns": [
+        "user_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "inventories",
+      "target": "assets",
+      "constraint_name": "inventories_asset_id_fkey",
+      "source_columns": [
+        "asset_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "inventories",
+      "target": "assets",
+      "constraint_name": "inventories_asset_id_station_id_fkey",
+      "source_columns": [
+        "asset_id",
+        "station_id"
+      ],
+      "target_columns": [
+        "id",
+        "station_id"
+      ]
+    },
+    {
+      "source": "inventories",
+      "target": "profiles",
+      "constraint_name": "inventories_created_by_fkey",
+      "source_columns": [
+        "created_by"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "inventories",
+      "target": "stations",
+      "constraint_name": "inventories_station_id_fkey",
+      "source_columns": [
+        "station_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "repairs",
+      "target": "assets",
+      "constraint_name": "repairs_asset_id_fkey",
+      "source_columns": [
+        "asset_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "repairs",
+      "target": "assets",
+      "constraint_name": "repairs_asset_id_station_id_fkey",
+      "source_columns": [
+        "asset_id",
+        "station_id"
+      ],
+      "target_columns": [
+        "id",
+        "station_id"
+      ]
+    },
+    {
+      "source": "repairs",
+      "target": "profiles",
+      "constraint_name": "repairs_closed_by_fkey",
+      "source_columns": [
+        "closed_by"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "repairs",
+      "target": "profiles",
+      "constraint_name": "repairs_created_by_fkey",
+      "source_columns": [
+        "created_by"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "repairs",
+      "target": "stations",
+      "constraint_name": "repairs_station_id_fkey",
+      "source_columns": [
+        "station_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "route_stops",
+      "target": "routes",
+      "constraint_name": "route_stops_route_id_fkey",
+      "source_columns": [
+        "route_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "route_stops",
+      "target": "stations",
+      "constraint_name": "route_stops_station_id_fkey",
+      "source_columns": [
+        "station_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "scheme_seats",
+      "target": "schemes",
+      "constraint_name": "scheme_seats_scheme_id_fkey",
+      "source_columns": [
+        "scheme_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "seats",
+      "target": "trips",
+      "constraint_name": "seats_trip_id_fkey",
+      "source_columns": [
+        "trip_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "service_days",
+      "target": "profiles",
+      "constraint_name": "service_days_opened_by_fkey",
+      "source_columns": [
+        "opened_by"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "service_days",
+      "target": "stations",
+      "constraint_name": "service_days_station_id_fkey",
+      "source_columns": [
+        "station_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "shifts",
+      "target": "service_days",
+      "constraint_name": "shifts_service_day_id_fkey",
+      "source_columns": [
+        "service_day_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "shifts",
+      "target": "stations",
+      "constraint_name": "shifts_station_id_fkey",
+      "source_columns": [
+        "station_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "shifts",
+      "target": "profiles",
+      "constraint_name": "shifts_user_id_fkey",
+      "source_columns": [
+        "user_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "trips",
+      "target": "stations",
+      "constraint_name": "trips_arrival_station_id_fkey",
+      "source_columns": [
+        "arrival_station_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "trips",
+      "target": "profiles",
+      "constraint_name": "trips_created_by_fkey",
+      "source_columns": [
+        "created_by"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "trips",
+      "target": "stations",
+      "constraint_name": "trips_departure_station_id_fkey",
+      "source_columns": [
+        "departure_station_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "trips",
+      "target": "routes",
+      "constraint_name": "trips_route_id_fkey",
+      "source_columns": [
+        "route_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "trips",
+      "target": "schemes",
+      "constraint_name": "trips_scheme_id_fkey",
+      "source_columns": [
+        "scheme_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "user_roles",
+      "target": "profiles",
+      "constraint_name": "user_roles_assigned_by_fkey",
+      "source_columns": [
+        "assigned_by"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    },
+    {
+      "source": "user_roles",
+      "target": "profiles",
+      "constraint_name": "user_roles_user_id_fkey",
+      "source_columns": [
+        "user_id"
+      ],
+      "target_columns": [
+        "id"
+      ]
+    }
+  ]
+}

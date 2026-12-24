@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-23T06:15:42.653Z",
+  "log": [
+    {
+      "step": "UC-1 incomplete",
+      "ok": true,
+      "status": 400,
+      "message": "Реквизиты неполные. Платёж не создан"
+    },
+    {
+      "step": "UC-1 create",
+      "ok": true,
+      "message": "Платёж PL-249 сохранён, статус «на согласовании»."
+    },
+    {
+      "step": "UC-2 approve",
+      "ok": true,
+      "result": "to_pay"
+    },
+    {
+      "step": "UC-3 registry",
+      "ok": true,
+      "message": "Реестр RG-12 сформирован и отмечен как переданный в банк."
+    },
+    {
+      "step": "UC-5 report",
+      "ok": true,
+      "rows": 4
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-09T16:18:45.912Z",
+  "method": "20 sequential filtered GET /api/search, one warmup excluded, local Node API to cloud PostgreSQL",
+  "path": "/api/search?from=b5912bec-d533-07ca-0cda-d0a76992fc52&to=50227cb1-2e90-3fe0-ac8d-17219dc7cc9b&date=2026-12-10&number=001%D0%90",
+  "filters": {
+    "from": "b5912bec-d533-07ca-0cda-d0a76992fc52",
+    "to": "50227cb1-2e90-3fe0-ac8d-17219dc7cc9b",
+    "date": "2026-12-10",
+    "number": "001А"
+  },
+  "samples_ms": [
+    234.56,
+    224.95,
+    237.99,
+    231.79,
+    222.93,
+    226.14,
+    234.94,
+    229.2,
+    229.17,
+    224.78,
+    237.68,
+    231.69,
+    451.65,
+    237.63,
+    231.23,
+    228.62,
+    231.45,
+    230.2,
+    223.2,
+    239.35
+  ],
+  "p95_ms": 239.35,
+  "median_ms": 231.33999999999997,
+  "target_ms": 2000,
+  "target_met": true,
+  "result": {
+    "trips": [
+      {
+        "id": "9b135c4f-450f-9c77-f139-1f013edfb3ad",
+        "route_id": "35f33c62-157d-88e0-5810-04c6d8ac27f0",
+        "scheme_id": "83a973dd-274a-2409-6022-5fecd02ddc12",
+        "train_number": "001А",
+        "departure_at": "2026-12-10T06:00:00.000Z",
+        "arrival_at": "2026-12-10T10:00:00.000Z",
+        "departure_station_id": "b5912bec-d533-07ca-0cda-d0a76992fc52",
+        "arrival_station_id": "50227cb1-2e90-3fe0-ac8d-17219dc7cc9b",
+        "stops": [
+          {
+            "code": "SPB",
+            "name": "Санкт-Петербург — Московский",
+            "position": 1,
+            "station_id": "b5912bec-d533-07ca-0cda-d0a76992fc52"
+          },
+          {
+            "code": "TVER",
+            "name": "Тверь",
+            "position": 2,
+            "station_id": "aff76ac7-e82e-dde9-7099-0c8cceda58c2"
+          },
+          {
+            "code": "MSK",
+            "name": "Москва — Ленинградский",
+            "position": 3,
+            "station_id": "50227cb1-2e90-3fe0-ac8d-17219dc7cc9b"
+          }
+        ],
+        "status": "published",
+        "price": "2900.00",
+        "cancellation_reason": null,
+        "created_by": null,
+        "created_at": "2026-12-09T06:46:40.816Z",
+        "total_seats": 24,
+        "available_seats": 21
+      }
+    ]
+  }
+}

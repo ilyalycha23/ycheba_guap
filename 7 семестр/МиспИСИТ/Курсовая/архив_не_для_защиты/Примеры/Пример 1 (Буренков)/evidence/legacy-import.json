@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-09T06:45:48.192Z",
+  "mode": "Lossless historical archive; stations also normalized; legacy tickets have no inferred account ownership",
+  "counts": [
+    {
+      "source_table": "Рейс",
+      "source_count": 1,
+      "archive_count": 1
+    },
+    {
+      "source_table": "Билет",
+      "source_count": 3,
+      "archive_count": 3
+    },
+    {
+      "source_table": "Место",
+      "source_count": 36,
+      "archive_count": 36
+    },
+    {
+      "source_table": "Смена",
+      "source_count": 1,
+      "archive_count": 1
+    },
+    {
+      "source_table": "Маршрут",
+      "source_count": 1,
+      "archive_count": 1
+    },
+    {
+      "source_table": "Станция",
+      "source_count": 3,
+      "archive_count": 3
+    },
+    {
+      "source_table": "Схема вагона",
+      "source_count": 1,
+      "archive_count": 1
+    },
+    {
+      "source_table": "Инвентаризация",
+      "source_count": 0,
+      "archive_count": 0
+    },
+    {
+      "source_table": "Состав маршрута",
+      "source_count": 2,
+      "archive_count": 2
+    },
+    {
+      "source_table": "Заявка на ремонт",
+      "source_count": 1,
+      "archive_count": 1
+    },
+    {
+      "source_table": "Обслуживание станции",
+      "source_count": 1,
+      "archive_count": 1
+    }
+  ]
+}

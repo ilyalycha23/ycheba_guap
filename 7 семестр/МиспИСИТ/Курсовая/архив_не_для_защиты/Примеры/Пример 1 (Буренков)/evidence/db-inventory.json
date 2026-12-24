@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-09T06:54:30.029Z",
+  "tables": [
+    {
+      "tablename": "assets",
+      "count": 16
+    },
+    {
+      "tablename": "audit",
+      "count": 1132
+    },
+    {
+      "tablename": "bookings",
+      "count": 12
+    },
+    {
+      "tablename": "drafts",
+      "count": 1
+    },
+    {
+      "tablename": "inventories",
+      "count": 1
+    },
+    {
+      "tablename": "legacy_records",
+      "count": 50
+    },
+    {
+      "tablename": "profiles",
+      "count": 3
+    },
+    {
+      "tablename": "repairs",
+      "count": 1
+    },
+    {
+      "tablename": "route_stops",
+      "count": 8
+    },
+    {
+      "tablename": "routes",
+      "count": 3
+    },
+    {
+      "tablename": "scheme_seats",
+      "count": 26
+    },
+    {
+      "tablename": "schemes",
+      "count": 2
+    },
+    {
+      "tablename": "seats",
+      "count": 986
+    },
+    {
+      "tablename": "service_days",
+      "count": 1
+    },
+    {
+      "tablename": "shifts",
+      "count": 2
+    },
+    {
+      "tablename": "stations",
+      "count": 10
+    },
+    {
+      "tablename": "trips",
+      "count": 42
+    },
+    {
+      "tablename": "user_roles",
+      "count": 1
+    }
+  ],
+  "objects": [
+    {
+      "proname": "assert_context",
+      "prokind": "f"
+    },
+    {
+      "proname": "audit_change",
+      "prokind": "f"
+    },
+    {
+      "proname": "book",
+      "prokind": "f"
+    },
+    {
+      "proname": "cancel_booking",
+      "prokind": "f"
+    },
+    {
+      "proname": "cancel_trip",
+      "prokind": "p"
+    },
+    {
+      "proname": "protect_seat",
+      "prokind": "f"
+    },
+    {
+      "proname": "protect_trip",
+      "prokind": "f"
+    },
+    {
+      "proname": "require_shift",
+      "prokind": "f"
+    }
+  ],
+  "data_api_private_schema": {
+    "status": 406,
+    "body": {
+      "code": "PGRST106",
+      "details": null,
+      "hint": "Only the following schemas are exposed: public, graphql_public",
+      "message": "Invalid schema: coursework"
+    }
+  }
+}

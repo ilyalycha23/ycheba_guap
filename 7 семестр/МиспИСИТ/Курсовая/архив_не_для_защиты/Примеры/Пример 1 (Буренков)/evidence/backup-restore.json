@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-09T06:55:13.468Z",
+  "source": "Supabase coursework schema custom pg_dump",
+  "destination": "Separate local PostgreSQL database cw_restore_20261209",
+  "counts": {
+    "tables": "18",
+    "trips": "42",
+    "seats": "986",
+    "legacy_records": "50"
+  }
+}

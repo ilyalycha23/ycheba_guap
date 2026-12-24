@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-09T06:52:18.815Z",
+  "method": "20 sequential GET /api/bootstrap, one warmup excluded, local Node API to cloud PostgreSQL via Session pooler",
+  "trips": 40,
+  "samples_ms": [
+    271.85,
+    266.21,
+    264.25,
+    265.56,
+    278.12,
+    263.73,
+    277.32,
+    264,
+    277.54,
+    265.27,
+    274.64,
+    279.84,
+    277.51,
+    263.37,
+    261.64,
+    262.75,
+    264.43,
+    263.42,
+    269.2,
+    276.28
+  ],
+  "p95_ms": 278.12,
+  "median_ms": 266.21,
+  "target_ms": 2000,
+  "target_met": true
+}

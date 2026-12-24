@@ -1,0 +1,20 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "ИСУП курсовая",
+      "Group": "Servers",
+      "Host": "127.0.0.1",
+      "Port": 55441,
+      "MaintenanceDB": "isup",
+      "Username": "postgres",
+      "SSLMode": "prefer",
+      "PasswordExecCommand": "cmd /c echo.",
+      "PasswordExecExpiration": 0,
+      "ConnectionParameters": {
+        "sslmode": "prefer",
+        "connect_timeout": 10
+      },
+      "PostConnectionSQL": "SET search_path TO isup, public;"
+    }
+  }
+}

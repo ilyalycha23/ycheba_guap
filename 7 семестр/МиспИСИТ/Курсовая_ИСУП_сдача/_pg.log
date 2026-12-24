@@ -1,0 +1,188 @@
+2026-12-23 09:29:05.332 MSK [30144] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-23 09:29:05.332 MSK [30144] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-12-23 09:29:05.444 MSK [29476] LOG:  database system was interrupted; last known up at 2026-12-23 09:18:16 MSK
+2026-12-23 09:29:06.859 MSK [29476] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-23 09:29:06.880 MSK [29476] LOG:  redo starts at 0/67F64D8
+2026-12-23 09:29:06.881 MSK [29476] WARNING:  could not open directory "base/25616": No such file or directory
+2026-12-23 09:29:06.881 MSK [29476] CONTEXT:  WAL redo at 0/67F65A8 for Database/DROP: dir 1663/25616
+2026-12-23 09:29:06.881 MSK [29476] WARNING:  some useless files may be left behind in old database directory "base/25616"
+2026-12-23 09:29:06.881 MSK [29476] CONTEXT:  WAL redo at 0/67F65A8 for Database/DROP: dir 1663/25616
+2026-12-23 09:29:07.091 MSK [29476] LOG:  invalid record length at 0/6D99010: expected at least 24, got 0
+2026-12-23 09:29:07.091 MSK [29476] LOG:  redo done at 0/6D98FD8 system usage: CPU: user: 0.00 s, system: 0.01 s, elapsed: 0.21 s
+2026-12-23 09:29:07.113 MSK [3316] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-23 09:29:12.435 MSK [3316] LOG:  checkpoint complete: wrote 1184 buffers (7.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.126 s, sync=5.122 s, total=5.341 s; sync files=423, longest=0.076 s, average=0.013 s; distance=5770 kB, estimate=5770 kB; lsn=0/6D99010, redo lsn=0/6D99010
+2026-12-23 09:29:12.505 MSK [30144] LOG:  database system is ready to accept connections
+2026-12-23 09:29:15.062 MSK [3316] LOG:  checkpoint starting: immediate force wait
+2026-12-23 09:29:15.268 MSK [3316] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.092 s, total=0.207 s; sync files=2, longest=0.061 s, average=0.046 s; distance=4 kB, estimate=5194 kB; lsn=0/6D9A090, redo lsn=0/6D9A038
+2026-12-23 09:29:56.095 MSK [9544] ERROR:  Для перевода в согласование нужно вложение основания
+2026-12-23 09:29:56.095 MSK [9544] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 40 at RAISE
+2026-12-23 09:29:56.095 MSK [9544] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-23 09:34:15.273 MSK [3316] LOG:  checkpoint starting: time
+2026-12-23 09:34:58.382 MSK [30144] LOG:  client backend (PID 24028) was terminated by exception 0xC000013A
+2026-12-23 09:34:58.382 MSK [30144] DETAIL:  Failed process was running: SELECT id, statement_line_id, payment_id, status, difference, comment FROM isup.matching ORDER BY id
+2026-12-23 09:34:58.382 MSK [30144] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-12-23 09:34:58.382 MSK [30144] LOG:  terminating any other active server processes
+2026-12-23 09:34:58.394 MSK [30144] LOG:  received fast shutdown request
+^C2026-12-23 09:35:06.276 MSK [33524] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-23 09:35:06.277 MSK [33524] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-12-23 09:35:06.487 MSK [18128] LOG:  database system was interrupted; last known up at 2026-12-23 09:29:15 MSK
+2026-12-23 09:35:06.863 MSK [18128] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-23 09:35:06.880 MSK [18128] LOG:  redo starts at 0/6D9A038
+2026-12-23 09:35:06.881 MSK [18128] WARNING:  could not open directory "base/32768": No such file or directory
+2026-12-23 09:35:06.881 MSK [18128] CONTEXT:  WAL redo at 0/6D9A108 for Database/DROP: dir 1663/32768
+2026-12-23 09:35:06.881 MSK [18128] WARNING:  some useless files may be left behind in old database directory "base/32768"
+2026-12-23 09:35:06.881 MSK [18128] CONTEXT:  WAL redo at 0/6D9A108 for Database/DROP: dir 1663/32768
+2026-12-23 09:35:07.053 MSK [18128] LOG:  invalid record length at 0/7340648: expected at least 24, got 0
+2026-12-23 09:35:07.053 MSK [18128] LOG:  redo done at 0/7340610 system usage: CPU: user: 0.00 s, system: 0.03 s, elapsed: 0.17 s
+2026-12-23 09:35:07.080 MSK [9544] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-23 09:35:13.245 MSK [9544] LOG:  checkpoint complete: wrote 1190 buffers (7.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.107 s, sync=5.999 s, total=6.191 s; sync files=423, longest=0.143 s, average=0.015 s; distance=5785 kB, estimate=5785 kB; lsn=0/7340648, redo lsn=0/7340648
+2026-12-23 09:35:13.314 MSK [33524] LOG:  database system is ready to accept connections
+2026-12-23 09:35:15.811 MSK [9544] LOG:  checkpoint starting: immediate force wait
+2026-12-23 09:35:15.935 MSK [9544] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.043 s, total=0.124 s; sync files=2, longest=0.022 s, average=0.022 s; distance=4 kB, estimate=5207 kB; lsn=0/73417A0, redo lsn=0/7341748
+2026-12-23 09:39:16.789 MSK [33524] LOG:  client backend (PID 34732) was terminated by exception 0xC000013A
+2026-12-23 09:39:16.789 MSK [33524] DETAIL:  Failed process was running: SELECT id, statement_line_id, payment_id, status, difference, comment FROM isup.matching ORDER BY id
+2026-12-23 09:39:16.789 MSK [33524] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-12-23 09:39:16.789 MSK [33524] LOG:  terminating any other active server processes
+2026-12-23 09:39:16.796 MSK [33524] LOG:  received fast shutdown request
+^C2026-12-23 09:39:25.183 MSK [31740] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-23 09:39:25.184 MSK [31740] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-12-23 09:39:25.296 MSK [24368] LOG:  database system was interrupted; last known up at 2026-12-23 09:35:15 MSK
+2026-12-23 09:39:25.700 MSK [24368] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-23 09:39:25.720 MSK [24368] LOG:  redo starts at 0/7341748
+2026-12-23 09:39:25.721 MSK [24368] WARNING:  could not open directory "base/40960": No such file or directory
+2026-12-23 09:39:25.721 MSK [24368] CONTEXT:  WAL redo at 0/7341818 for Database/DROP: dir 1663/40960
+2026-12-23 09:39:25.721 MSK [24368] WARNING:  some useless files may be left behind in old database directory "base/40960"
+2026-12-23 09:39:25.721 MSK [24368] CONTEXT:  WAL redo at 0/7341818 for Database/DROP: dir 1663/40960
+2026-12-23 09:39:25.896 MSK [24368] LOG:  invalid record length at 0/78E5DC8: expected at least 24, got 0
+2026-12-23 09:39:25.896 MSK [24368] LOG:  redo done at 0/78E5D90 system usage: CPU: user: 0.00 s, system: 0.07 s, elapsed: 0.17 s
+2026-12-23 09:39:25.919 MSK [24736] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-23 09:39:32.197 MSK [24736] LOG:  checkpoint complete: wrote 1193 buffers (7.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.105 s, sync=6.114 s, total=6.299 s; sync files=423, longest=0.122 s, average=0.015 s; distance=5777 kB, estimate=5777 kB; lsn=0/78E5DC8, redo lsn=0/78E5DC8
+2026-12-23 09:39:32.264 MSK [31740] LOG:  database system is ready to accept connections
+2026-12-23 09:39:34.725 MSK [24736] LOG:  checkpoint starting: immediate force wait
+2026-12-23 09:39:34.863 MSK [24736] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.054 s, total=0.139 s; sync files=2, longest=0.032 s, average=0.027 s; distance=4 kB, estimate=5200 kB; lsn=0/78E7018, redo lsn=0/78E6FC0
+2026-12-23 09:44:34.863 MSK [24736] LOG:  checkpoint starting: time
+2026-12-23 09:46:40.116 MSK [24736] LOG:  checkpoint complete: wrote 1161 buffers (7.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=120.524 s, sync=4.646 s, total=125.253 s; sync files=422, longest=0.168 s, average=0.012 s; distance=5777 kB, estimate=5777 kB; lsn=0/7E8B650, redo lsn=0/7E8B5C0
+2026-12-23 09:49:34.124 MSK [24736] LOG:  checkpoint starting: time
+2026-12-23 09:49:34.972 MSK [24736] LOG:  checkpoint complete: wrote 6 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.657 s, sync=0.109 s, total=0.848 s; sync files=7, longest=0.031 s, average=0.016 s; distance=6 kB, estimate=5200 kB; lsn=0/7E8CE80, redo lsn=0/7E8CE28
+2026-12-23 09:54:34.973 MSK [24736] LOG:  checkpoint starting: time
+2026-12-23 09:54:35.698 MSK [24736] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.508 s, sync=0.137 s, total=0.726 s; sync files=6, longest=0.031 s, average=0.023 s; distance=8 kB, estimate=4681 kB; lsn=0/7E8EF80, redo lsn=0/7E8EF28
+2026-12-23 10:39:34.760 MSK [24736] LOG:  checkpoint starting: time
+2026-12-23 10:39:35.501 MSK [24736] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.545 s, sync=0.131 s, total=0.742 s; sync files=6, longest=0.031 s, average=0.022 s; distance=8 kB, estimate=4213 kB; lsn=0/7E91158, redo lsn=0/7E91100
+2026-12-23 11:03:59.475 MSK [24260] FATAL:  role "ilyal" does not exist
+2026-12-23 11:04:33.014 MSK [12928] FATAL:  role "ilyal" does not exist
+2026-12-23 11:04:34.566 MSK [24736] LOG:  checkpoint starting: time
+2026-12-23 11:04:35.244 MSK [24736] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.553 s, sync=0.066 s, total=0.679 s; sync files=2, longest=0.035 s, average=0.033 s; distance=34 kB, estimate=3795 kB; lsn=0/7E99C98, redo lsn=0/7E99C40
+2026-12-23 11:05:34.482 MSK [17336] FATAL:  role "ilyal" does not exist
+2026-12-23 11:06:07.618 MSK [28512] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:06:32.016 MSK [31740] LOG:  background worker "logical replication launcher" (PID 32928) was terminated by exception 0xC000013A
+2026-12-23 11:06:32.016 MSK [31740] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-12-23 11:06:32.016 MSK [31740] LOG:  terminating any other active server processes
+2026-12-23 11:06:32.021 MSK [31740] LOG:  received fast shutdown request
+^C2026-12-23 11:11:56.669 MSK [26972] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-23 11:11:56.670 MSK [26972] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-12-23 11:11:56.781 MSK [13700] LOG:  database system was interrupted; last known up at 2026-12-23 11:04:35 MSK
+2026-12-23 11:11:56.923 MSK [13700] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-23 11:11:56.941 MSK [13700] LOG:  redo starts at 0/7E99C40
+2026-12-23 11:11:56.941 MSK [13700] LOG:  invalid record length at 0/7E99D48: expected at least 24, got 0
+2026-12-23 11:11:56.941 MSK [13700] LOG:  redo done at 0/7E99D10 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-23 11:11:56.962 MSK [12500] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-23 11:11:57.051 MSK [12500] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.027 s, total=0.108 s; sync files=2, longest=0.016 s, average=0.014 s; distance=0 kB, estimate=0 kB; lsn=0/7E99D48, redo lsn=0/7E99D48
+2026-12-23 11:11:57.076 MSK [26972] LOG:  database system is ready to accept connections
+2026-12-23 11:11:59.146 MSK [6328] FATAL:  role "ilyal" does not exist
+2026-12-23 11:14:50.836 MSK [24788] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:14:50.836 MSK [12468] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:14:56.018 MSK [18616] FATAL:  role "ilyal" does not exist
+2026-12-23 11:16:23.093 MSK [1396] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:16:23.094 MSK [7460] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:16:29.163 MSK [24144] FATAL:  role "ilyal" does not exist
+2026-12-23 11:16:56.059 MSK [12500] LOG:  checkpoint starting: time
+2026-12-23 11:16:57.544 MSK [12500] LOG:  checkpoint complete: wrote 12 buffers (0.1%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.306 s, sync=0.105 s, total=1.486 s; sync files=4, longest=0.038 s, average=0.027 s; distance=71 kB, estimate=71 kB; lsn=0/7EABC40, redo lsn=0/7EABBE8
+2026-12-23 11:17:42.277 MSK [9312] FATAL:  role "ilyal" does not exist
+2026-12-23 11:18:10.383 MSK [23736] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:18:10.383 MSK [29460] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:18:12.682 MSK [7620] FATAL:  role "ilyal" does not exist
+2026-12-23 11:18:58.006 MSK [31336] FATAL:  role "ilyal" does not exist
+2026-12-23 11:20:39.323 MSK [32796] FATAL:  role "ilyal" does not exist
+2026-12-23 11:21:01.464 MSK [11712] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:21:01.466 MSK [23836] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:21:03.698 MSK [28880] FATAL:  role "ilyal" does not exist
+2026-12-23 11:22:55.161 MSK [26460] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:22:55.161 MSK [8952] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:23:04.392 MSK [4072] FATAL:  role "ilyal" does not exist
+2026-12-23 11:24:17.509 MSK [31940] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:24:17.509 MSK [13252] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:24:20.678 MSK [21612] FATAL:  role "ilyal" does not exist
+2026-12-23 11:26:07.271 MSK [17344] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:26:07.272 MSK [18648] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:26:07.273 MSK [11516] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 11:26:56.569 MSK [12500] LOG:  checkpoint starting: time
+2026-12-23 11:26:57.931 MSK [12500] LOG:  checkpoint complete: wrote 10 buffers (0.1%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.085 s, sync=0.107 s, total=1.362 s; sync files=4, longest=0.031 s, average=0.027 s; distance=58 kB, estimate=70 kB; lsn=0/7EBA5D8, redo lsn=0/7EBA580
+2026-12-23 19:48:04.274 MSK [14288] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-23 19:48:04.274 MSK [14288] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-12-23 19:48:04.362 MSK [17160] LOG:  database system was interrupted; last known up at 2026-12-23 11:26:57 MSK
+2026-12-23 19:48:05.979 MSK [17160] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-23 19:48:06.001 MSK [17160] LOG:  redo starts at 0/7EBA580
+2026-12-23 19:48:06.001 MSK [17160] LOG:  invalid record length at 0/7EBA688: expected at least 24, got 0
+2026-12-23 19:48:06.001 MSK [17160] LOG:  redo done at 0/7EBA650 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-23 19:48:06.022 MSK [16996] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-23 19:48:06.123 MSK [16996] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.027 s, total=0.120 s; sync files=2, longest=0.016 s, average=0.014 s; distance=0 kB, estimate=0 kB; lsn=0/7EBA688, redo lsn=0/7EBA688
+2026-12-23 19:48:06.159 MSK [14288] LOG:  database system is ready to accept connections
+2026-12-23 19:50:16.286 MSK [6388] FATAL:  role "ilyal" does not exist
+2026-12-23 19:50:16.348 MSK [16024] FATAL:  terminating connection due to administrator command
+2026-12-23 19:50:16.348 MSK [4036] FATAL:  terminating connection due to administrator command
+2026-12-23 19:50:16.348 MSK [21568] FATAL:  terminating connection due to administrator command
+2026-12-23 19:50:16.572 MSK [16996] LOG:  checkpoint starting: immediate force wait
+2026-12-23 19:50:16.718 MSK [16996] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.049 s, total=0.147 s; sync files=2, longest=0.028 s, average=0.025 s; distance=4 kB, estimate=4 kB; lsn=0/7EBB950, redo lsn=0/7EBB8F8
+2026-12-23 19:51:20.407 MSK [9164] FATAL:  role "ilyal" does not exist
+2026-12-23 19:51:24.229 MSK [29316] FATAL:  role "ilyal" does not exist
+2026-12-23 19:51:24.603 MSK [16996] LOG:  checkpoint starting: immediate force wait
+2026-12-23 19:51:24.824 MSK [16996] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.005 s, sync=0.135 s, total=0.222 s; sync files=6, longest=0.036 s, average=0.023 s; distance=5773 kB, estimate=5773 kB; lsn=0/845EF50, redo lsn=0/845EEF8
+2026-12-23 19:51:47.071 MSK [17208] FATAL:  role "ilyal" does not exist
+2026-12-23 19:51:58.806 MSK [6088] FATAL:  role "ilyal" does not exist
+2026-12-23 19:52:25.390 MSK [14288] LOG:  background worker "logical replication launcher" (PID 27832) was terminated by exception 0xC000013A
+2026-12-23 19:52:25.390 MSK [14288] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-12-23 19:52:25.390 MSK [14288] LOG:  terminating any other active server processes
+2026-12-23 19:52:25.419 MSK [14288] LOG:  all server processes terminated; reinitializing
+2026-12-23 20:02:26.534 MSK [23804] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-23 20:02:26.535 MSK [23804] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-12-23 20:02:26.615 MSK [13720] LOG:  database system was interrupted; last known up at 2026-12-23 19:51:24 MSK
+2026-12-23 20:02:26.999 MSK [13720] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-23 20:02:27.017 MSK [13720] LOG:  redo starts at 0/845EEF8
+2026-12-23 20:02:27.018 MSK [13720] WARNING:  could not open directory "base/65536": No such file or directory
+2026-12-23 20:02:27.018 MSK [13720] CONTEXT:  WAL redo at 0/845F000 for Database/DROP: dir 1663/65536
+2026-12-23 20:02:27.018 MSK [13720] WARNING:  some useless files may be left behind in old database directory "base/65536"
+2026-12-23 20:02:27.018 MSK [13720] CONTEXT:  WAL redo at 0/845F000 for Database/DROP: dir 1663/65536
+2026-12-23 20:02:27.204 MSK [13720] LOG:  invalid record length at 0/8A02038: expected at least 24, got 0
+2026-12-23 20:02:27.204 MSK [13720] LOG:  redo done at 0/8A01FF0 system usage: CPU: user: 0.01 s, system: 0.03 s, elapsed: 0.18 s
+2026-12-23 20:02:27.227 MSK [17592] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-23 20:02:33.916 MSK [17592] LOG:  checkpoint complete: wrote 1184 buffers (7.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.104 s, sync=6.525 s, total=6.710 s; sync files=423, longest=0.219 s, average=0.016 s; distance=5772 kB, estimate=5772 kB; lsn=0/8A02038, redo lsn=0/8A02038
+2026-12-23 20:02:33.982 MSK [23804] LOG:  database system is ready to accept connections
+2026-12-23 20:02:36.545 MSK [17592] LOG:  checkpoint starting: immediate force wait
+2026-12-23 20:02:36.682 MSK [17592] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.050 s, total=0.138 s; sync files=2, longest=0.027 s, average=0.025 s; distance=5 kB, estimate=5195 kB; lsn=0/8A03530, redo lsn=0/8A034D8
+2026-12-23 20:03:39.519 MSK [17592] LOG:  checkpoint starting: immediate force wait
+2026-12-23 20:03:39.749 MSK [17592] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.157 s, total=0.230 s; sync files=6, longest=0.038 s, average=0.027 s; distance=5691 kB, estimate=5691 kB; lsn=0/8F92170, redo lsn=0/8F92118
+2026-12-23 20:04:26.622 MSK [32420] FATAL:  role "ilyal" does not exist
+2026-12-23 20:06:51.036 MSK [16004] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 20:06:51.037 MSK [26060] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 20:06:51.037 MSK [21072] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 20:08:39.757 MSK [17592] LOG:  checkpoint starting: time
+2026-12-23 20:10:46.947 MSK [17592] LOG:  checkpoint complete: wrote 1140 buffers (7.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=123.379 s, sync=3.714 s, total=127.191 s; sync files=422, longest=0.142 s, average=0.009 s; distance=5773 kB, estimate=5773 kB; lsn=0/9535900, redo lsn=0/9535870

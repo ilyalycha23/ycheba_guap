@@ -1,0 +1,37 @@
+{
+  "captured_at": "2026-12-09T17:20:50.609Z",
+  "trip_id": "9b135c4f-450f-9c77-f139-1f013edfb3ad",
+  "service_id": "28629ba7-462a-4979-a695-3dc9c550bd69",
+  "shift_id": "0cab06a6-3c89-401c-9999-8b7beabc6c1f",
+  "booking": {
+    "id": "b1a0c4c7-b0c5-477e-b5e7-4df756d553de",
+    "trip_id": "9b135c4f-450f-9c77-f139-1f013edfb3ad",
+    "seat_id": "9d91986f-f291-8eac-5137-c86b929607c3",
+    "shift_id": "0cab06a6-3c89-401c-9999-8b7beabc6c1f",
+    "created_by": "e3d580e4-4fa3-4d58-b7e4-643c4c68f286",
+    "passenger_name": "Мария Тестовая",
+    "channel": "cashier",
+    "status": "cancelled",
+    "price": "2900.00",
+    "cancelled_at": "2026-12-09T17:20:49.004Z"
+  },
+  "steps": [
+    "service_open",
+    "shift_open",
+    "book",
+    "cashier_bookings",
+    "cancel_booking"
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "action": "write",
+      "ok": true
+    },
+    {
+      "status": 200,
+      "action": "write",
+      "ok": true
+    }
+  ]
+}

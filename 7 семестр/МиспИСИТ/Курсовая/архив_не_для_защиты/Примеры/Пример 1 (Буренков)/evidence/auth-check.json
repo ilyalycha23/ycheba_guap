@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-08T19:37:51.197Z",
+  "results": [
+    {
+      "email": "admin@railway.test",
+      "id": "e3d580e4-4fa3-4d58-b7e4-643c4c68f286",
+      "confirmed": true,
+      "session": true,
+      "error": null
+    },
+    {
+      "email": "passenger1@railway.test",
+      "id": "bcdf4693-b439-47e5-9682-d4fd57f4b575",
+      "confirmed": true,
+      "session": true,
+      "error": null
+    },
+    {
+      "email": "passenger2@railway.test",
+      "id": "c0c8947f-2aaf-4729-b3dd-0e3d14e69e6e",
+      "confirmed": true,
+      "session": true,
+      "error": null
+    }
+  ]
+}

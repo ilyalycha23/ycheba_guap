@@ -1,0 +1,367 @@
+{
+  "date": "2026-12-09T06:56:31.535Z",
+  "mode": "Local coursework_test only; transactional A/C/D rollback; E measured separately",
+  "demos": [
+    {
+      "demo": "A",
+      "passed": true,
+      "notices": [
+        {
+          "severity": "NOTICE",
+          "message": "CHECK rejected invalid code: SQLSTATE 23514"
+        },
+        {
+          "severity": "NOTICE",
+          "message": "FK rejected missing route: SQLSTATE 23503"
+        },
+        {
+          "severity": "NOTICE",
+          "message": "Active-seat UNIQUE rejected duplicate: SQLSTATE 23505"
+        },
+        {
+          "severity": "NOTICE",
+          "message": "First booking succeeded, duplicate failed; outer transaction will roll back"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "demo": "B",
+      "passed": true,
+      "notices": [],
+      "blocks": [
+        {
+          "command": "SELECT",
+          "rows": [
+            {
+              "id": "9b135c4f-450f-9c77-f139-1f013edfb3ad",
+              "train_number": "001А",
+              "departure": "Санкт-Петербург — Московский",
+              "arrival": "Москва — Ленинградский",
+              "departure_at": "2026-12-10T06:00:00.000Z",
+              "price": "2900.00"
+            },
+            {
+              "id": "4889eee9-84df-9e95-af17-31341a92d49a",
+              "train_number": "001А",
+              "departure": "Санкт-Петербург — Московский",
+              "arrival": "Москва — Ленинградский",
+              "departure_at": "2026-12-11T06:00:00.000Z",
+              "price": "2900.00"
+            },
+            {
+              "id": "bf31b946-39e0-1d70-67be-b6ec57a96510",
+              "train_number": "001А",
+              "departure": "Санкт-Петербург — Московский",
+              "arrival": "Москва — Ленинградский",
+              "departure_at": "2026-12-12T06:00:00.000Z",
+              "price": "2900.00"
+            },
+            {
+              "id": "dfb27e48-d380-6314-6277-2112f43bfc5f",
+              "train_number": "001А",
+              "departure": "Санкт-Петербург — Московский",
+              "arrival": "Москва — Ленинградский",
+              "departure_at": "2026-12-13T06:00:00.000Z",
+              "price": "2900.00"
+            },
+            {
+              "id": "17810213-516e-eee6-80e5-367bfa873476",
+              "train_number": "001А",
+              "departure": "Санкт-Петербург — Московский",
+              "arrival": "Москва — Ленинградский",
+              "departure_at": "2026-12-14T06:00:00.000Z",
+              "price": "2900.00"
+            }
+          ]
+        },
+        {
+          "command": "SELECT",
+          "rows": [
+            {
+              "id": "9b135c4f-450f-9c77-f139-1f013edfb3ad",
+              "train_number": "001А",
+              "departure_at": "2026-12-10T06:00:00.000Z",
+              "total": 24,
+              "occupied": 0,
+              "free": 24,
+              "occupied_percent": "0.0",
+              "departure_sequence": "1"
+            },
+            {
+              "id": "2c2957a2-ad25-2980-0d5d-39600ae72718",
+              "train_number": "730Г",
+              "departure_at": "2026-12-10T11:00:00.000Z",
+              "total": 24,
+              "occupied": 0,
+              "free": 24,
+              "occupied_percent": "0.0",
+              "departure_sequence": "1"
+            },
+            {
+              "id": "4889eee9-84df-9e95-af17-31341a92d49a",
+              "train_number": "001А",
+              "departure_at": "2026-12-11T06:00:00.000Z",
+              "total": 24,
+              "occupied": 0,
+              "free": 24,
+              "occupied_percent": "0.0",
+              "departure_sequence": "2"
+            },
+            {
+              "id": "a48f8289-4dfe-c08c-6af9-8523d2b8b78c",
+              "train_number": "730Г",
+              "departure_at": "2026-12-11T11:00:00.000Z",
+              "total": 24,
+              "occupied": 0,
+              "free": 24,
+              "occupied_percent": "0.0",
+              "departure_sequence": "2"
+            },
+            {
+              "id": "bf31b946-39e0-1d70-67be-b6ec57a96510",
+              "train_number": "001А",
+              "departure_at": "2026-12-12T06:00:00.000Z",
+              "total": 24,
+              "occupied": 0,
+              "free": 24,
+              "occupied_percent": "0.0",
+              "departure_sequence": "3"
+            },
+            {
+              "id": "55b7447b-11af-6d7c-0304-46a1d522b90b",
+              "train_number": "730Г",
+              "departure_at": "2026-12-12T11:00:00.000Z",
+              "total": 24,
+              "occupied": 0,
+              "free": 24,
+              "occupied_percent": "0.0",
+              "departure_sequence": "3"
+            },
+            {
+              "id": "dfb27e48-d380-6314-6277-2112f43bfc5f",
+              "train_number": "001А",
+              "departure_at": "2026-12-13T06:00:00.000Z",
+              "total": 24,
+              "occupied": 0,
+              "free": 24,
+              "occupied_percent": "0.0",
+              "departure_sequence": "4"
+            },
+            {
+              "id": "6be36aba-dd05-2453-575c-41a151cff35a",
+              "train_number": "730Г",
+              "departure_at": "2026-12-13T11:00:00.000Z",
+              "total": 24,
+              "occupied": 0,
+              "free": 24,
+              "occupied_percent": "0.0",
+              "departure_sequence": "4"
+            },
+            {
+              "id": "17810213-516e-eee6-80e5-367bfa873476",
+              "train_number": "001А",
+              "departure_at": "2026-12-14T06:00:00.000Z",
+              "total": 24,
+              "occupied": 0,
+              "free": 24,
+              "occupied_percent": "0.0",
+              "departure_sequence": "5"
+            },
+            {
+              "id": "8249d770-7aef-08c6-7037-0308e8111d26",
+              "train_number": "730Г",
+              "departure_at": "2026-12-14T11:00:00.000Z",
+              "total": 24,
+              "occupied": 0,
+              "free": 24,
+              "occupied_percent": "0.0",
+              "departure_sequence": "5"
+            }
+          ]
+        },
+        {
+          "command": "SELECT",
+          "rows": [
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "channel": "cashier",
+              "issued": "2",
+              "returned": "0",
+              "active_amount": null
+            },
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "channel": "online",
+              "issued": "42",
+              "returned": "5",
+              "active_amount": null
+            }
+          ]
+        },
+        {
+          "command": "SELECT",
+          "rows": [
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "role": "cashier",
+              "action": "INSERT",
+              "events": "6"
+            },
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "role": "cashier",
+              "action": "UPDATE",
+              "events": "4"
+            },
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "role": "catalog",
+              "action": "INSERT",
+              "events": "34"
+            },
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "role": "catalog",
+              "action": "UPDATE",
+              "events": "4"
+            },
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "role": "controller",
+              "action": "INSERT",
+              "events": "2"
+            },
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "role": "controller",
+              "action": "UPDATE",
+              "events": "4"
+            },
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "role": "dispatcher",
+              "action": "INSERT",
+              "events": "285"
+            },
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "role": "dispatcher",
+              "action": "UPDATE",
+              "events": "60"
+            },
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "role": "inventory",
+              "action": "INSERT",
+              "events": "2"
+            },
+            {
+              "day": "2026-12-08T21:00:00.000Z",
+              "role": "passenger",
+              "action": "INSERT",
+              "events": "40"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "demo": "C",
+      "passed": true,
+      "notices": [],
+      "blocks": [
+        {
+          "command": "SELECT",
+          "rows": [
+            {
+              "id": "73bafdff-61f7-4d81-a76e-d16e7f1cc7e9",
+              "trip_id": "9b135c4f-450f-9c77-f139-1f013edfb3ad",
+              "seat_id": "13b19a0b-3dd5-635e-b04a-36851421020f",
+              "price": "2900.00",
+              "status": "confirmed"
+            }
+          ]
+        },
+        {
+          "command": "SELECT",
+          "rows": [
+            {
+              "trip_id": "9b135c4f-450f-9c77-f139-1f013edfb3ad",
+              "status": "cancelled",
+              "booking_id": "73bafdff-61f7-4d81-a76e-d16e7f1cc7e9",
+              "booking_status": "trip_cancelled"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "demo": "D",
+      "passed": true,
+      "notices": [],
+      "blocks": [
+        {
+          "command": "SELECT",
+          "rows": [
+            {
+              "id": "f264be7c-8e21-46b1-8e7a-3967901becb7",
+              "status": "cancelled"
+            }
+          ]
+        },
+        {
+          "command": "SELECT",
+          "rows": [
+            {
+              "actor_id": "2e1a96bc-3a69-41e7-ae44-ff1d15f176f4",
+              "role": "passenger",
+              "action": "INSERT",
+              "entity": "bookings",
+              "entity_id": "f264be7c-8e21-46b1-8e7a-3967901becb7",
+              "created_at": "2026-12-09T06:56:31.515Z",
+              "old_status": null,
+              "new_status": "confirmed"
+            },
+            {
+              "actor_id": "2e1a96bc-3a69-41e7-ae44-ff1d15f176f4",
+              "role": "passenger",
+              "action": "UPDATE",
+              "entity": "bookings",
+              "entity_id": "f264be7c-8e21-46b1-8e7a-3967901becb7",
+              "created_at": "2026-12-09T06:56:31.517Z",
+              "old_status": "confirmed",
+              "new_status": "cancelled"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "demo": "F",
+      "passed": true,
+      "notices": [],
+      "blocks": [],
+      "scope": "Diagnostics only; real concurrent execution in backend-integration-local.json"
+    },
+    {
+      "demo": "G",
+      "passed": true,
+      "notices": [],
+      "blocks": [
+        {
+          "command": "SELECT",
+          "rows": [
+            {
+              "current_database": "coursework_test",
+              "inet_server_addr": "127.0.0.1",
+              "inet_server_port": 55432,
+              "version": "PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit"
+            }
+          ]
+        }
+      ],
+      "scope": "Local catalog diagnostics only; replication execution evidence maintained separately in replication-local.json"
+    }
+  ]
+}

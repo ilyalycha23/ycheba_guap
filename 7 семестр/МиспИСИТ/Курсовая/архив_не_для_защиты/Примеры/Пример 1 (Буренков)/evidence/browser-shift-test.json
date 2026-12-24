@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-09T16:14:24.149Z",
+  "passed": true,
+  "checks": [
+    "Open shift recognized by closed_at=null",
+    "Close shift through UI",
+    "Close service through UI"
+  ]
+}

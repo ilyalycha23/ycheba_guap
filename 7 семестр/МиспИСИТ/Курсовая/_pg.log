@@ -1,0 +1,561 @@
+2026-12-22 23:02:12.167 MSK [29224] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-22 23:02:12.168 MSK [29224] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-12-22 23:02:12.360 MSK [19652] LOG:  database system was shut down at 2026-12-22 23:02:01 MSK
+2026-12-22 23:02:12.411 MSK [29224] LOG:  database system is ready to accept connections
+2026-12-22 23:02:14.487 MSK [26104] FATAL:  role "ilyal" does not exist
+2026-12-22 23:03:12.493 MSK [32392] ERROR:  relation "app_user" does not exist at character 163
+2026-12-22 23:03:12.493 MSK [32392] QUERY:  
+	    SELECT u.id, u.login, u.full_name,
+	           COALESCE(array_agg(ur.role_code ORDER BY ur.role_code) FILTER (WHERE ur.role_code IS NOT NULL), '{}')
+	    FROM app_user u
+	    LEFT JOIN user_role ur ON ur.user_id = u.id
+	    WHERE u.login = p_login
+	      AND u.is_active
+	      AND u.password_hash = crypt(p_password, u.password_hash)
+	    GROUP BY u.id, u.login, u.full_name;
+	
+2026-12-22 23:03:12.493 MSK [32392] CONTEXT:  SQL function "authenticate" during inlining
+2026-12-22 23:03:12.493 MSK [32392] STATEMENT:  SELECT number, status, amount FROM isup.payment ORDER BY number; SELECT * FROM isup.authenticate('i.lavreshin','buh');
+2026-12-22 23:03:17.626 MSK [20872] ERROR:  invalid byte sequence for encoding "UTF8": 0xd1 0xf7
+2026-12-22 23:03:21.938 MSK [26168] ERROR:  duplicate key value violates unique constraint "payment_number_key"
+2026-12-22 23:03:21.938 MSK [26168] DETAIL:  Key (number)=(PL-246) already exists.
+2026-12-22 23:03:21.938 MSK [26168] CONTEXT:  SQL statement "INSERT INTO payment (
+	        number, direction, counterparty_id, contract_id, basis, amount,
+	        cashflow_item_id, cfo_id, due_date, status, created_by
+	    ) VALUES (
+	        v_number, p_direction, p_counterparty_id, p_contract_id, btrim(p_basis), p_amount,
+	        p_cashflow_item_id, p_cfo_id, p_due_date,
+	        CASE WHEN p_submit THEN 'approval' ELSE 'draft' END,
+	        p_user_id
+	    ) RETURNING id"
+	PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 44 at SQL statement
+2026-12-22 23:03:21.938 MSK [26168] STATEMENT:  SELECT isup.register_payment(
+	    (SELECT id FROM isup.app_user WHERE login = 'i.lavreshin'),
+	    'out',
+	    (SELECT id FROM isup.counterparty WHERE inn = '7816123456'),
+	    NULL,
+	    'Счёт-118',
+	    120000,
+	    (SELECT id FROM isup.cashflow_item WHERE code = 'DDS-03'),
+	    (SELECT id FROM isup.cfo WHERE code = 'IT-1'),
+	    DATE '2026-12-22',
+	    'schet-118.pdf',
+	    'invoice',
+	    true
+	) AS new_id;
+2026-12-22 23:04:38.194 MSK [32524] FATAL:  role "ilyal" does not exist
+2026-12-22 23:04:38.347 MSK [34484] LOG:  checkpoint starting: immediate force wait
+2026-12-22 23:04:38.997 MSK [34484] LOG:  checkpoint complete: wrote 47 buffers (0.3%), wrote 3 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.387 s, total=0.650 s; sync files=16, longest=0.039 s, average=0.025 s; distance=6115 kB, estimate=6115 kB; lsn=0/1DEC0E8, redo lsn=0/1DEC058
+2026-12-22 23:05:01.389 MSK [18668] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-22 23:05:01.389 MSK [18668] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-22 23:05:01.389 MSK [18668] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:05:01.439 MSK [8156] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-22 23:05:01.439 MSK [8156] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-22 23:05:01.439 MSK [8156] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:05:01.525 MSK [27676] ERROR:  Отклонение без комментария не сохраняется
+2026-12-22 23:05:01.525 MSK [27676] CONTEXT:  PL/pgSQL function decide_payment(integer,integer,boolean,text) line 23 at RAISE
+2026-12-22 23:05:01.525 MSK [27676] STATEMENT:  SELECT isup.decide_payment($1,$2,$3,$4) AS result
+2026-12-22 23:05:01.603 MSK [18120] ERROR:  Платёж PL-247 не в статусе «к оплате»
+2026-12-22 23:05:01.603 MSK [18120] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 26 at RAISE
+2026-12-22 23:05:01.603 MSK [18120] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-22 23:05:01.624 MSK [31628] ERROR:  duplicate key value violates unique constraint "counterparty_inn_key"
+2026-12-22 23:05:01.624 MSK [31628] DETAIL:  Key (inn)=(7816123456) already exists.
+2026-12-22 23:05:01.624 MSK [31628] STATEMENT:  INSERT INTO isup.counterparty (inn, name, bank_account, bik)
+	       VALUES ($1, $2, $3, $4)
+	       RETURNING id, inn, name
+2026-12-22 23:05:10.976 MSK [3452] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:10.976 MSK [20056] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:10.976 MSK [17360] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:10.976 MSK [15720] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:10.976 MSK [7100] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:10.976 MSK [30848] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:10.976 MSK [34708] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:10.976 MSK [9236] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:16.818 MSK [32532] FATAL:  role "ilyal" does not exist
+2026-12-22 23:05:22.380 MSK [5256] ERROR:  database "isup" is being accessed by other users
+2026-12-22 23:05:22.380 MSK [5256] DETAIL:  There is 1 other session using the database.
+2026-12-22 23:05:22.380 MSK [5256] STATEMENT:  DROP DATABASE IF EXISTS isup;
+2026-12-22 23:05:22.469 MSK [30572] ERROR:  trigger "payment_touch" for relation "payment" already exists
+2026-12-22 23:05:22.469 MSK [30572] STATEMENT:  CREATE TRIGGER payment_touch
+	    BEFORE UPDATE ON payment
+	    FOR EACH ROW
+	    EXECUTE FUNCTION trg_payment_touch();
+2026-12-22 23:05:22.758 MSK [11640] ERROR:  duplicate key value violates unique constraint "role_pkey"
+2026-12-22 23:05:22.758 MSK [11640] DETAIL:  Key (code)=(accountant) already exists.
+2026-12-22 23:05:22.758 MSK [11640] STATEMENT:  INSERT INTO role (code, name) VALUES
+	    ('accountant', 'Бухгалтер по расчётам'),
+	    ('approver', 'Согласующий руководитель'),
+	    ('treasurer', 'Казначей'),
+	    ('chief', 'Главный бухгалтер'),
+	    ('financier', 'Финансист'),
+	    ('admin', 'Администратор');
+2026-12-22 23:05:22.869 MSK [17764] ERROR:  relation "payment_status_idx" already exists
+2026-12-22 23:05:22.869 MSK [17764] STATEMENT:  CREATE INDEX payment_status_idx ON payment (status);
+2026-12-22 23:05:23.839 MSK [424] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-22 23:05:23.839 MSK [424] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-22 23:05:23.839 MSK [424] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:05:24.006 MSK [20700] ERROR:  Отклонение без комментария не сохраняется
+2026-12-22 23:05:24.006 MSK [20700] CONTEXT:  PL/pgSQL function decide_payment(integer,integer,boolean,text) line 23 at RAISE
+2026-12-22 23:05:24.006 MSK [20700] STATEMENT:  SELECT isup.decide_payment($1,$2,$3,$4) AS result
+2026-12-22 23:05:24.185 MSK [9808] ERROR:  Платёж PL-248 не в статусе «к оплате»
+2026-12-22 23:05:24.185 MSK [9808] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 26 at RAISE
+2026-12-22 23:05:24.185 MSK [9808] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-22 23:05:24.212 MSK [28764] ERROR:  duplicate key value violates unique constraint "counterparty_inn_key"
+2026-12-22 23:05:24.212 MSK [28764] DETAIL:  Key (inn)=(7816123456) already exists.
+2026-12-22 23:05:24.212 MSK [28764] STATEMENT:  INSERT INTO isup.counterparty (inn, name, bank_account, bik)
+	       VALUES ($1, $2, $3, $4)
+	       RETURNING id, inn, name
+2026-12-22 23:05:31.971 MSK [17136] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:31.971 MSK [27316] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:31.971 MSK [23176] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:31.971 MSK [25856] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:31.972 MSK [29020] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:31.972 MSK [31848] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:31.972 MSK [30760] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:31.972 MSK [26996] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:05:33.264 MSK [30328] FATAL:  role "ilyal" does not exist
+2026-12-22 23:05:33.372 MSK [34484] LOG:  checkpoint starting: immediate force wait
+2026-12-22 23:05:33.783 MSK [34484] LOG:  checkpoint complete: wrote 35 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.006 s, sync=0.293 s, total=0.412 s; sync files=11, longest=0.038 s, average=0.027 s; distance=6044 kB, estimate=6108 kB; lsn=0/23D3330, redo lsn=0/23D32D8
+2026-12-22 23:05:37.207 MSK [29624] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-22 23:05:37.207 MSK [29624] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-22 23:05:37.207 MSK [29624] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:05:37.249 MSK [14008] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-22 23:05:37.249 MSK [14008] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-22 23:05:37.249 MSK [14008] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:05:37.388 MSK [17180] ERROR:  Отклонение без комментария не сохраняется
+2026-12-22 23:05:37.388 MSK [17180] CONTEXT:  PL/pgSQL function decide_payment(integer,integer,boolean,text) line 23 at RAISE
+2026-12-22 23:05:37.388 MSK [17180] STATEMENT:  SELECT isup.decide_payment($1,$2,$3,$4) AS result
+2026-12-22 23:05:37.487 MSK [4844] ERROR:  Платёж PL-248 не в статусе «к оплате»
+2026-12-22 23:05:37.487 MSK [4844] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 26 at RAISE
+2026-12-22 23:05:37.487 MSK [4844] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-22 23:05:37.508 MSK [8848] ERROR:  duplicate key value violates unique constraint "counterparty_inn_key"
+2026-12-22 23:05:37.508 MSK [8848] DETAIL:  Key (inn)=(7816123456) already exists.
+2026-12-22 23:05:37.508 MSK [8848] STATEMENT:  INSERT INTO isup.counterparty (inn, name, bank_account, bik)
+	       VALUES ($1, $2, $3, $4)
+	       RETURNING id, inn, name
+2026-12-22 23:05:43.048 MSK [968] LOG:  logical decoding found initial starting point at 0/2E13DE0
+2026-12-22 23:05:43.048 MSK [968] DETAIL:  Waiting for transactions (approximately 1) older than 1101 to end.
+2026-12-22 23:05:43.048 MSK [968] STATEMENT:  CREATE_REPLICATION_SLOT "isup_dict_sub" LOGICAL pgoutput (SNAPSHOT 'nothing')
+2026-12-22 23:05:44.348 MSK [6908] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-22 23:05:44.348 MSK [6908] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-22 23:05:44.348 MSK [6908] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:05:44.371 MSK [20280] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-22 23:05:44.371 MSK [20280] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-22 23:05:44.371 MSK [20280] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:05:44.442 MSK [16824] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-22 23:05:44.442 MSK [16824] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-22 23:05:44.442 MSK [16824] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:05:44.618 MSK [28844] ERROR:  Платёж PL-248 не в статусе «к оплате»
+2026-12-22 23:05:44.618 MSK [28844] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 26 at RAISE
+2026-12-22 23:05:44.618 MSK [28844] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-22 23:05:44.640 MSK [32496] ERROR:  duplicate key value violates unique constraint "counterparty_inn_key"
+2026-12-22 23:05:44.640 MSK [32496] DETAIL:  Key (inn)=(7816123456) already exists.
+2026-12-22 23:05:44.640 MSK [32496] STATEMENT:  INSERT INTO isup.counterparty (inn, name, bank_account, bik)
+	       VALUES ($1, $2, $3, $4)
+	       RETURNING id, inn, name
+2026-12-22 23:06:26.940 MSK [18964] FATAL:  terminating connection due to administrator command
+2026-12-22 23:06:26.940 MSK [18964] STATEMENT:  CREATE SUBSCRIPTION isup_dict_sub
+	    CONNECTION 'host=127.0.0.1 port=55441 user=postgres dbname=isup'
+	    PUBLICATION isup_dict_pub;
+2026-12-22 23:06:26.940 MSK [968] FATAL:  terminating connection due to administrator command
+2026-12-22 23:06:26.940 MSK [968] STATEMENT:  CREATE_REPLICATION_SLOT "isup_dict_sub" LOGICAL pgoutput (SNAPSHOT 'nothing')
+2026-12-22 23:06:26.941 MSK [18964] LOG:  could not send data to client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:06:26.941 MSK [18964] STATEMENT:  CREATE SUBSCRIPTION isup_dict_sub
+	    CONNECTION 'host=127.0.0.1 port=55441 user=postgres dbname=isup'
+	    PUBLICATION isup_dict_pub;
+2026-12-22 23:06:31.998 MSK [27676] LOG:  logical decoding found consistent point at 0/2E2D358
+2026-12-22 23:06:31.998 MSK [27676] DETAIL:  There are no running transactions.
+2026-12-22 23:06:31.998 MSK [27676] STATEMENT:  SELECT pg_create_logical_replication_slot('isup_dict_sub', 'pgoutput');
+2026-12-22 23:06:32.099 MSK [27556] ERROR:  Конфликт слияния лимита 7: центр «Лимит центральной службы» / 120000.00, узел «Лимит узла ФЭС» / 90000.00
+2026-12-22 23:06:32.099 MSK [27556] CONTEXT:  PL/pgSQL function office.check_limit_conflict() line 9 at RAISE
+2026-12-22 23:06:32.099 MSK [27556] STATEMENT:  SELECT office.check_limit_conflict();
+2026-12-22 23:06:32.118 MSK [16088] LOG:  logical replication apply worker for subscription "isup_dict_sub" has started
+2026-12-22 23:06:32.150 MSK [27684] LOG:  starting logical decoding for slot "isup_dict_sub"
+2026-12-22 23:06:32.150 MSK [27684] DETAIL:  Streaming transactions committing after 0/2E2D390, reading WAL from 0/2E2D358.
+2026-12-22 23:06:32.150 MSK [27684] STATEMENT:  START_REPLICATION SLOT "isup_dict_sub" LOGICAL 0/0 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:32.151 MSK [27684] LOG:  logical decoding found consistent point at 0/2E2D358
+2026-12-22 23:06:32.151 MSK [27684] DETAIL:  There are no running transactions.
+2026-12-22 23:06:32.151 MSK [27684] STATEMENT:  START_REPLICATION SLOT "isup_dict_sub" LOGICAL 0/0 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:32.178 MSK [7512] LOG:  logical replication table synchronization worker for subscription "isup_dict_sub", table "cashflow_item" has started
+2026-12-22 23:06:32.212 MSK [27644] LOG:  logical replication table synchronization worker for subscription "isup_dict_sub", table "counterparty" has started
+2026-12-22 23:06:32.308 MSK [10860] LOG:  logical decoding found consistent point at 0/2E2DD88
+2026-12-22 23:06:32.308 MSK [10860] DETAIL:  There are no running transactions.
+2026-12-22 23:06:32.308 MSK [10860] STATEMENT:  CREATE_REPLICATION_SLOT "pg_18025_sync_17993_7722221142568530500" LOGICAL pgoutput (SNAPSHOT 'use')
+2026-12-22 23:06:32.383 MSK [10860] LOG:  starting logical decoding for slot "pg_18025_sync_17993_7722221142568530500"
+2026-12-22 23:06:32.383 MSK [10860] DETAIL:  Streaming transactions committing after 0/2E2DDC0, reading WAL from 0/2E2DD88.
+2026-12-22 23:06:32.383 MSK [10860] STATEMENT:  START_REPLICATION SLOT "pg_18025_sync_17993_7722221142568530500" LOGICAL 0/2E2DDC0 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:32.384 MSK [10860] LOG:  logical decoding found consistent point at 0/2E2DD88
+2026-12-22 23:06:32.384 MSK [10860] DETAIL:  There are no running transactions.
+2026-12-22 23:06:32.384 MSK [10860] STATEMENT:  START_REPLICATION SLOT "pg_18025_sync_17993_7722221142568530500" LOGICAL 0/2E2DDC0 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:32.454 MSK [7512] LOG:  logical replication table synchronization worker for subscription "isup_dict_sub", table "cashflow_item" has finished
+2026-12-22 23:06:32.486 MSK [12912] LOG:  logical replication table synchronization worker for subscription "isup_dict_sub", table "cfo" has started
+2026-12-22 23:06:32.575 MSK [7508] LOG:  logical decoding found consistent point at 0/2E2EDA8
+2026-12-22 23:06:32.575 MSK [7508] DETAIL:  There are no running transactions.
+2026-12-22 23:06:32.575 MSK [7508] STATEMENT:  CREATE_REPLICATION_SLOT "pg_18025_sync_17979_7722221142568530500" LOGICAL pgoutput (SNAPSHOT 'use')
+2026-12-22 23:06:32.659 MSK [5936] LOG:  logical decoding found consistent point at 0/2E2EDE0
+2026-12-22 23:06:32.659 MSK [5936] DETAIL:  There are no running transactions.
+2026-12-22 23:06:32.659 MSK [5936] STATEMENT:  CREATE_REPLICATION_SLOT "pg_18025_sync_18008_7722221142568530500" LOGICAL pgoutput (SNAPSHOT 'use')
+2026-12-22 23:06:32.682 MSK [7508] LOG:  starting logical decoding for slot "pg_18025_sync_17979_7722221142568530500"
+2026-12-22 23:06:32.682 MSK [7508] DETAIL:  Streaming transactions committing after 0/2E2EDE0, reading WAL from 0/2E2E7C8.
+2026-12-22 23:06:32.682 MSK [7508] STATEMENT:  START_REPLICATION SLOT "pg_18025_sync_17979_7722221142568530500" LOGICAL 0/2E2EDE0 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:32.702 MSK [7508] LOG:  logical decoding found consistent point at 0/2E2E7C8
+2026-12-22 23:06:32.702 MSK [7508] DETAIL:  Logical decoding will begin using saved snapshot.
+2026-12-22 23:06:32.702 MSK [7508] STATEMENT:  START_REPLICATION SLOT "pg_18025_sync_17979_7722221142568530500" LOGICAL 0/2E2EDE0 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:32.703 MSK [27644] LOG:  logical replication table synchronization worker for subscription "isup_dict_sub", table "counterparty" has finished
+2026-12-22 23:06:32.727 MSK [5936] LOG:  starting logical decoding for slot "pg_18025_sync_18008_7722221142568530500"
+2026-12-22 23:06:32.727 MSK [5936] DETAIL:  Streaming transactions committing after 0/2E2EE18, reading WAL from 0/2E2EDE0.
+2026-12-22 23:06:32.727 MSK [5936] STATEMENT:  START_REPLICATION SLOT "pg_18025_sync_18008_7722221142568530500" LOGICAL 0/2E2EE18 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:32.728 MSK [5936] LOG:  logical decoding found consistent point at 0/2E2EDE0
+2026-12-22 23:06:32.728 MSK [5936] DETAIL:  There are no running transactions.
+2026-12-22 23:06:32.728 MSK [5936] STATEMENT:  START_REPLICATION SLOT "pg_18025_sync_18008_7722221142568530500" LOGICAL 0/2E2EE18 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:32.729 MSK [12912] LOG:  logical replication table synchronization worker for subscription "isup_dict_sub", table "cfo" has finished
+2026-12-22 23:06:40.501 MSK [30952] ERROR:  Конфликт слияния лимита 7: центр «Лимит центральной службы» / 120000.00, узел «Лимит узла ФЭС» / 90000.00
+2026-12-22 23:06:40.501 MSK [30952] CONTEXT:  PL/pgSQL function office.check_limit_conflict() line 9 at RAISE
+2026-12-22 23:06:40.501 MSK [30952] STATEMENT:  SELECT office.check_limit_conflict();
+2026-12-22 23:06:47.675 MSK [15016] FATAL:  role "ilyal" does not exist
+2026-12-22 23:06:47.726 MSK [16088] FATAL:  terminating logical replication worker due to administrator command
+2026-12-22 23:06:47.726 MSK [27684] FATAL:  terminating connection due to administrator command
+2026-12-22 23:06:47.726 MSK [27684] STATEMENT:  START_REPLICATION SLOT "isup_dict_sub" LOGICAL 0/0 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:47.732 MSK [29224] LOG:  background worker "logical replication apply worker" (PID 16088) exited with exit code 1
+2026-12-22 23:06:47.750 MSK [1736] LOG:  logical replication apply worker for subscription "isup_dict_sub" has started
+2026-12-22 23:06:47.776 MSK [15644] ERROR:  database "isup_replica" is being used by logical replication subscription
+2026-12-22 23:06:47.776 MSK [15644] DETAIL:  There is 1 subscription.
+2026-12-22 23:06:47.776 MSK [15644] STATEMENT:  DROP DATABASE IF EXISTS isup_replica;
+2026-12-22 23:06:47.779 MSK [33848] LOG:  0/2E30780 has been already streamed, forwarding to 0/406C158
+2026-12-22 23:06:47.779 MSK [33848] STATEMENT:  START_REPLICATION SLOT "isup_dict_sub" LOGICAL 0/2E30780 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:47.780 MSK [33848] LOG:  starting logical decoding for slot "isup_dict_sub"
+2026-12-22 23:06:47.780 MSK [33848] DETAIL:  Streaming transactions committing after 0/406C158, reading WAL from 0/2E2EDA8.
+2026-12-22 23:06:47.780 MSK [33848] STATEMENT:  START_REPLICATION SLOT "isup_dict_sub" LOGICAL 0/2E30780 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:47.781 MSK [33848] LOG:  logical decoding found consistent point at 0/2E2EDA8
+2026-12-22 23:06:47.781 MSK [33848] DETAIL:  There are no running transactions.
+2026-12-22 23:06:47.781 MSK [33848] STATEMENT:  START_REPLICATION SLOT "isup_dict_sub" LOGICAL 0/2E30780 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:06:47.867 MSK [33620] ERROR:  trigger "payment_touch" for relation "payment" already exists
+2026-12-22 23:06:47.867 MSK [33620] STATEMENT:  CREATE TRIGGER payment_touch
+	    BEFORE UPDATE ON payment
+	    FOR EACH ROW
+	    EXECUTE FUNCTION trg_payment_touch();
+2026-12-22 23:06:48.024 MSK [26132] ERROR:  duplicate key value violates unique constraint "role_pkey"
+2026-12-22 23:06:48.024 MSK [26132] DETAIL:  Key (code)=(accountant) already exists.
+2026-12-22 23:06:48.024 MSK [26132] STATEMENT:  INSERT INTO role (code, name) VALUES
+	    ('accountant', 'Бухгалтер по расчётам'),
+	    ('approver', 'Согласующий руководитель'),
+	    ('treasurer', 'Казначей'),
+	    ('chief', 'Главный бухгалтер'),
+	    ('financier', 'Финансист'),
+	    ('admin', 'Администратор');
+2026-12-22 23:06:48.210 MSK [31128] ERROR:  relation "payment_status_idx" already exists
+2026-12-22 23:06:48.210 MSK [31128] STATEMENT:  CREATE INDEX payment_status_idx ON payment (status);
+2026-12-22 23:07:00.529 MSK [27488] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-22 23:07:00.806 MSK [31832] FATAL:  role "ilyal" does not exist
+2026-12-22 23:07:00.859 MSK [1736] FATAL:  terminating logical replication worker due to administrator command
+2026-12-22 23:07:00.859 MSK [33848] FATAL:  terminating connection due to administrator command
+2026-12-22 23:07:00.859 MSK [33848] STATEMENT:  START_REPLICATION SLOT "isup_dict_sub" LOGICAL 0/2E30780 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:07:00.863 MSK [29224] LOG:  background worker "logical replication apply worker" (PID 1736) exited with exit code 1
+2026-12-22 23:07:00.882 MSK [23216] LOG:  logical replication apply worker for subscription "isup_dict_sub" has started
+2026-12-22 23:07:00.912 MSK [13192] LOG:  0/2E30780 has been already streamed, forwarding to 0/407EC08
+2026-12-22 23:07:00.912 MSK [13192] STATEMENT:  START_REPLICATION SLOT "isup_dict_sub" LOGICAL 0/2E30780 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:07:00.913 MSK [13192] LOG:  starting logical decoding for slot "isup_dict_sub"
+2026-12-22 23:07:00.913 MSK [13192] DETAIL:  Streaming transactions committing after 0/407EC08, reading WAL from 0/2E2EDE0.
+2026-12-22 23:07:00.913 MSK [13192] STATEMENT:  START_REPLICATION SLOT "isup_dict_sub" LOGICAL 0/2E30780 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:07:00.914 MSK [13192] LOG:  logical decoding found consistent point at 0/2E2EDE0
+2026-12-22 23:07:00.914 MSK [13192] DETAIL:  There are no running transactions.
+2026-12-22 23:07:00.914 MSK [13192] STATEMENT:  START_REPLICATION SLOT "isup_dict_sub" LOGICAL 0/2E30780 (proto_version '4', streaming 'parallel', origin 'any', publication_names '"isup_dict_pub"')
+2026-12-22 23:07:01.017 MSK [23216] FATAL:  terminating logical replication worker due to administrator command
+2026-12-22 23:07:01.022 MSK [29224] LOG:  background worker "logical replication apply worker" (PID 23216) exited with exit code 1
+2026-12-22 23:07:01.275 MSK [34484] LOG:  checkpoint starting: immediate force wait
+2026-12-22 23:07:07.412 MSK [34484] LOG:  checkpoint complete: wrote 2148 buffers (13.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.122 s, sync=5.907 s, total=6.137 s; sync files=439, longest=0.117 s, average=0.014 s; distance=29359 kB, estimate=29359 kB; lsn=0/407F150, redo lsn=0/407F0F8
+2026-12-22 23:07:07.491 MSK [34484] LOG:  checkpoint starting: immediate force wait
+2026-12-22 23:07:07.700 MSK [34484] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.080 s, total=0.210 s; sync files=3, longest=0.037 s, average=0.027 s; distance=2 kB, estimate=26423 kB; lsn=0/407FF58, redo lsn=0/407FA68
+2026-12-22 23:12:07.714 MSK [34484] LOG:  checkpoint starting: time
+2026-12-22 23:14:15.883 MSK [34484] LOG:  checkpoint complete: wrote 1148 buffers (7.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=124.382 s, sync=3.709 s, total=128.169 s; sync files=422, longest=0.099 s, average=0.009 s; distance=5767 kB, estimate=24358 kB; lsn=0/4621728, redo lsn=0/4621698
+2026-12-22 23:16:18.203 MSK [24620] FATAL:  role "ilyal" does not exist
+2026-12-22 23:16:18.442 MSK [34484] LOG:  checkpoint starting: immediate force wait
+2026-12-22 23:16:18.599 MSK [34484] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.074 s, total=0.157 s; sync files=4, longest=0.034 s, average=0.019 s; distance=13 kB, estimate=21923 kB; lsn=0/4624C30, redo lsn=0/4624BD8
+2026-12-22 23:16:19.451 MSK [17384] ERROR:  duplicate key value violates unique constraint "payment_basis_amount_active"
+2026-12-22 23:16:19.451 MSK [17384] DETAIL:  Key (basis, amount)=(Счёт-117, 85000.00) already exists.
+2026-12-22 23:16:19.451 MSK [17384] STATEMENT:  INSERT INTO payment (
+	    number, direction, counterparty_id, contract_id, basis, amount,
+	    cashflow_item_id, cfo_id, due_date, status, created_by
+	)
+	SELECT 'PL-246', 'out', c.id, ct.id, 'Счёт-117', 85000,
+	       i.id, f.id, DATE '2026-12-20', 'approval', u.id
+	FROM counterparty c
+	JOIN contract ct ON ct.counterparty_id = c.id
+	JOIN cashflow_item i ON i.code = 'DDS-01'
+	JOIN cfo f ON f.code = 'FES-1'
+	JOIN app_user u ON u.login = 'i.lavreshin'
+	WHERE c.inn = '7815123456';
+2026-12-22 23:16:26.499 MSK [13720] FATAL:  role "ilyal" does not exist
+2026-12-22 23:16:26.872 MSK [34484] LOG:  checkpoint starting: immediate force wait
+2026-12-22 23:16:27.099 MSK [34484] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.133 s, total=0.227 s; sync files=6, longest=0.037 s, average=0.023 s; distance=5655 kB, estimate=20296 kB; lsn=0/4BAA9B8, redo lsn=0/4BAA960
+2026-12-22 23:16:32.250 MSK [28008] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-22 23:16:32.250 MSK [28008] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-22 23:16:32.250 MSK [28008] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:16:32.278 MSK [32392] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-22 23:16:32.278 MSK [32392] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-22 23:16:32.278 MSK [32392] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:16:32.397 MSK [15252] ERROR:  Отклонение без комментария не сохраняется
+2026-12-22 23:16:32.397 MSK [15252] CONTEXT:  PL/pgSQL function decide_payment(integer,integer,boolean,text) line 23 at RAISE
+2026-12-22 23:16:32.397 MSK [15252] STATEMENT:  SELECT isup.decide_payment($1,$2,$3,$4) AS result
+2026-12-22 23:16:32.474 MSK [23168] ERROR:  Платёж PL-248 не в статусе «к оплате»
+2026-12-22 23:16:32.474 MSK [23168] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 26 at RAISE
+2026-12-22 23:16:32.474 MSK [23168] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-22 23:16:32.620 MSK [30208] ERROR:  duplicate key value violates unique constraint "counterparty_inn_key"
+2026-12-22 23:16:32.620 MSK [30208] DETAIL:  Key (inn)=(7816123456) already exists.
+2026-12-22 23:16:32.620 MSK [30208] STATEMENT:  INSERT INTO isup.counterparty (inn, name, bank_account, bik)
+	       VALUES ($1, $2, $3, $4)
+	       RETURNING id, inn, name
+2026-12-22 23:16:36.337 MSK [32612] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-22 23:16:36.337 MSK [32612] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-22 23:16:36.337 MSK [32612] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:16:36.350 MSK [20928] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-22 23:16:36.350 MSK [20928] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-22 23:16:36.350 MSK [20928] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:16:36.423 MSK [9464] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-22 23:16:36.423 MSK [9464] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-22 23:16:36.423 MSK [9464] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:16:36.481 MSK [20212] ERROR:  Платёж PL-248 не в статусе «к оплате»
+2026-12-22 23:16:36.481 MSK [20212] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 26 at RAISE
+2026-12-22 23:16:36.481 MSK [20212] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-22 23:16:36.551 MSK [23408] ERROR:  Строка выписки уже закрыта
+2026-12-22 23:16:36.551 MSK [23408] CONTEXT:  PL/pgSQL function match_statement_line(integer,integer,integer,boolean,text) line 16 at RAISE
+2026-12-22 23:16:36.551 MSK [23408] STATEMENT:  SELECT isup.match_statement_line($1,$2,$3,$4,$5) AS result
+2026-12-22 23:16:36.566 MSK [8508] ERROR:  duplicate key value violates unique constraint "counterparty_inn_key"
+2026-12-22 23:16:36.566 MSK [8508] DETAIL:  Key (inn)=(7816123456) already exists.
+2026-12-22 23:16:36.566 MSK [8508] STATEMENT:  INSERT INTO isup.counterparty (inn, name, bank_account, bik)
+	       VALUES ($1, $2, $3, $4)
+	       RETURNING id, inn, name
+2026-12-22 23:16:44.592 MSK [18544] FATAL:  role "ilyal" does not exist
+2026-12-22 23:16:44.763 MSK [20164] FATAL:  terminating connection due to administrator command
+2026-12-22 23:16:44.763 MSK [6328] FATAL:  terminating connection due to administrator command
+2026-12-22 23:16:44.766 MSK [22056] FATAL:  terminating connection due to administrator command
+2026-12-22 23:16:44.766 MSK [15776] FATAL:  terminating connection due to administrator command
+2026-12-22 23:16:44.767 MSK [540] FATAL:  terminating connection due to administrator command
+2026-12-22 23:16:44.767 MSK [24180] FATAL:  terminating connection due to administrator command
+2026-12-22 23:16:44.767 MSK [15524] FATAL:  terminating connection due to administrator command
+2026-12-22 23:16:44.767 MSK [10020] FATAL:  terminating connection due to administrator command
+2026-12-22 23:16:45.070 MSK [34484] LOG:  checkpoint starting: immediate force wait
+2026-12-22 23:16:45.339 MSK [34484] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.005 s, sync=0.137 s, total=0.270 s; sync files=6, longest=0.033 s, average=0.023 s; distance=5788 kB, estimate=18846 kB; lsn=0/5151CE8, redo lsn=0/5151C90
+2026-12-22 23:16:52.532 MSK [5420] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-22 23:16:52.532 MSK [5420] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-22 23:16:52.532 MSK [5420] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:16:52.574 MSK [18776] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-22 23:16:52.574 MSK [18776] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-22 23:16:52.574 MSK [18776] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:16:52.823 MSK [24996] ERROR:  Отклонение без комментария не сохраняется
+2026-12-22 23:16:52.823 MSK [24996] CONTEXT:  PL/pgSQL function decide_payment(integer,integer,boolean,text) line 23 at RAISE
+2026-12-22 23:16:52.823 MSK [24996] STATEMENT:  SELECT isup.decide_payment($1,$2,$3,$4) AS result
+2026-12-22 23:16:52.912 MSK [7408] ERROR:  Платёж PL-248 не в статусе «к оплате»
+2026-12-22 23:16:52.912 MSK [7408] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 26 at RAISE
+2026-12-22 23:16:52.912 MSK [7408] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-22 23:16:53.133 MSK [18356] ERROR:  duplicate key value violates unique constraint "counterparty_inn_key"
+2026-12-22 23:16:53.133 MSK [18356] DETAIL:  Key (inn)=(7816123456) already exists.
+2026-12-22 23:16:53.133 MSK [18356] STATEMENT:  INSERT INTO isup.counterparty (inn, name, bank_account, bik)
+	       VALUES ($1, $2, $3, $4)
+	       RETURNING id, inn, name
+2026-12-22 23:16:53.308 MSK [23108] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-22 23:16:53.308 MSK [23108] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-22 23:16:53.308 MSK [23108] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-22 23:19:11.604 MSK [24220] ERROR:  Строка выписки уже закрыта
+2026-12-22 23:19:11.604 MSK [24220] CONTEXT:  PL/pgSQL function match_statement_line(integer,integer,integer,boolean,text) line 16 at RAISE
+2026-12-22 23:19:11.604 MSK [24220] STATEMENT:  SELECT isup.match_statement_line($1,$2,$3,$4,$5) AS result
+2026-12-22 23:21:45.347 MSK [34484] LOG:  checkpoint starting: time
+2026-12-22 23:23:55.255 MSK [34484] LOG:  checkpoint complete: wrote 1163 buffers (7.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=125.952 s, sync=3.873 s, total=129.908 s; sync files=422, longest=0.082 s, average=0.010 s; distance=5795 kB, estimate=17540 kB; lsn=0/56FAA70, redo lsn=0/56FA9E0
+2026-12-23 00:47:53.475 MSK [10728] ERROR:  Не выбран ни один платёж
+2026-12-23 00:47:53.475 MSK [10728] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 12 at RAISE
+2026-12-23 00:47:53.475 MSK [10728] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-23 00:51:45.483 MSK [34484] LOG:  checkpoint starting: time
+2026-12-23 00:51:48.462 MSK [34484] LOG:  checkpoint complete: wrote 23 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.492 s, sync=0.364 s, total=2.980 s; sync files=24, longest=0.045 s, average=0.016 s; distance=15 kB, estimate=15788 kB; lsn=0/56FE818, redo lsn=0/56FE7C0
+2026-12-23 03:18:02.076 MSK [29224] LOG:  autovacuum launcher process (PID 7528) was terminated by exception 0x40010004
+2026-12-23 03:18:02.076 MSK [29224] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-12-23 03:18:02.076 MSK [29224] LOG:  terminating any other active server processes
+2026-12-23 03:18:02.106 MSK [29224] LOG:  all server processes terminated; reinitializing
+2026-12-23 03:18:03.516 MSK [29224] LOG:  could not reserve shared memory region (addr=0000022B2D1F0000) for child 000000000000029C: error code 487
+2026-12-23 03:18:10.290 MSK [29224] LOG:  could not reserve shared memory region (addr=0000022B2D1F0000) for child 00000000000010D4: error code 487
+2026-12-23 03:18:25.820 MSK [29224] LOG:  could not reserve shared memory region (addr=0000022B2D1F0000) for child 0000000000001184: error code 487
+2026-12-23 03:19:05.040 MSK [29224] LOG:  could not reserve shared memory region (addr=0000022B2A9F0000) for child 00000000000002BC: error code 487
+2026-12-23 09:12:21.870 MSK [1396] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-23 09:12:21.871 MSK [1396] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-12-23 09:12:21.983 MSK [16232] LOG:  database system was interrupted; last known up at 2026-12-23 00:51:48 MSK
+2026-12-23 09:12:24.019 MSK [16232] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-23 09:12:24.055 MSK [16232] LOG:  redo starts at 0/56FE7C0
+2026-12-23 09:12:24.055 MSK [16232] LOG:  invalid record length at 0/56FE8C8: expected at least 24, got 0
+2026-12-23 09:12:24.055 MSK [16232] LOG:  redo done at 0/56FE890 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-23 09:12:24.110 MSK [24524] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-23 09:12:24.264 MSK [24524] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.043 s, total=0.186 s; sync files=2, longest=0.029 s, average=0.022 s; distance=0 kB, estimate=0 kB; lsn=0/56FE8C8, redo lsn=0/56FE8C8
+2026-12-23 09:12:24.303 MSK [1396] LOG:  database system is ready to accept connections
+2026-12-23 09:12:26.999 MSK [24524] LOG:  checkpoint starting: immediate force wait
+2026-12-23 09:12:27.165 MSK [24524] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.068 s, total=0.167 s; sync files=2, longest=0.037 s, average=0.034 s; distance=2 kB, estimate=2 kB; lsn=0/56FF500, redo lsn=0/56FF4A8
+2026-12-23 09:12:43.273 MSK [24572] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-23 09:12:43.273 MSK [24572] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-23 09:12:43.273 MSK [24572] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-23 09:12:43.316 MSK [3528] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-23 09:12:43.316 MSK [3528] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-23 09:12:43.316 MSK [3528] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-23 09:12:43.441 MSK [23816] ERROR:  Отклонение без комментария не сохраняется
+2026-12-23 09:12:43.441 MSK [23816] CONTEXT:  PL/pgSQL function decide_payment(integer,integer,boolean,text) line 23 at RAISE
+2026-12-23 09:12:43.441 MSK [23816] STATEMENT:  SELECT isup.decide_payment($1,$2,$3,$4) AS result
+2026-12-23 09:12:43.560 MSK [17952] ERROR:  Платёж PL-248 не в статусе «к оплате»
+2026-12-23 09:12:43.560 MSK [17952] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 26 at RAISE
+2026-12-23 09:12:43.560 MSK [17952] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-23 09:12:43.773 MSK [26212] ERROR:  duplicate key value violates unique constraint "counterparty_inn_key"
+2026-12-23 09:12:43.773 MSK [26212] DETAIL:  Key (inn)=(7816123456) already exists.
+2026-12-23 09:12:43.773 MSK [26212] STATEMENT:  INSERT INTO isup.counterparty (inn, name, bank_account, bik)
+	       VALUES ($1, $2, $3, $4)
+	       RETURNING id, inn, name
+2026-12-23 09:12:43.974 MSK [23240] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-23 09:12:43.974 MSK [23240] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-23 09:12:43.974 MSK [23240] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-23 09:15:24.039 MSK [29968] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-23 09:15:24.039 MSK [29968] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-23 09:15:24.039 MSK [29968] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-23 09:15:24.082 MSK [33100] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-23 09:15:24.082 MSK [33100] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-23 09:15:24.082 MSK [33100] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-23 09:15:24.220 MSK [13900] ERROR:  Отклонение без комментария не сохраняется
+2026-12-23 09:15:24.220 MSK [13900] CONTEXT:  PL/pgSQL function decide_payment(integer,integer,boolean,text) line 23 at RAISE
+2026-12-23 09:15:24.220 MSK [13900] STATEMENT:  SELECT isup.decide_payment($1,$2,$3,$4) AS result
+2026-12-23 09:15:24.311 MSK [14280] ERROR:  Платёж PL-251 не в статусе «к оплате»
+2026-12-23 09:15:24.311 MSK [14280] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 26 at RAISE
+2026-12-23 09:15:24.311 MSK [14280] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-23 09:15:24.398 MSK [11768] ERROR:  Строка выписки уже закрыта
+2026-12-23 09:15:24.398 MSK [11768] CONTEXT:  PL/pgSQL function match_statement_line(integer,integer,integer,boolean,text) line 16 at RAISE
+2026-12-23 09:15:24.398 MSK [11768] STATEMENT:  SELECT isup.match_statement_line($1,$2,$3,$4,$5) AS result
+2026-12-23 09:15:24.417 MSK [22616] ERROR:  duplicate key value violates unique constraint "counterparty_inn_key"
+2026-12-23 09:15:24.417 MSK [22616] DETAIL:  Key (inn)=(7816123456) already exists.
+2026-12-23 09:15:24.417 MSK [22616] STATEMENT:  INSERT INTO isup.counterparty (inn, name, bank_account, bik)
+	       VALUES ($1, $2, $3, $4)
+	       RETURNING id, inn, name
+2026-12-23 09:15:32.005 MSK [34192] FATAL:  role "ilyal" does not exist
+2026-12-23 09:15:32.064 MSK [28312] FATAL:  terminating connection due to administrator command
+2026-12-23 09:15:32.064 MSK [28148] FATAL:  terminating connection due to administrator command
+2026-12-23 09:15:32.064 MSK [10072] FATAL:  terminating connection due to administrator command
+2026-12-23 09:15:32.064 MSK [33104] FATAL:  terminating connection due to administrator command
+2026-12-23 09:15:32.064 MSK [25900] FATAL:  terminating connection due to administrator command
+2026-12-23 09:15:32.064 MSK [18932] FATAL:  terminating connection due to administrator command
+2026-12-23 09:15:32.064 MSK [12920] FATAL:  terminating connection due to administrator command
+2026-12-23 09:15:32.065 MSK [23384] FATAL:  terminating connection due to administrator command
+2026-12-23 09:15:32.382 MSK [24524] LOG:  checkpoint starting: immediate force wait
+2026-12-23 09:15:32.614 MSK [24524] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.138 s, total=0.233 s; sync files=6, longest=0.034 s, average=0.023 s; distance=5804 kB, estimate=5804 kB; lsn=0/5CAA560, redo lsn=0/5CAA508
+2026-12-23 09:15:41.805 MSK [9344] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-23 09:15:41.805 MSK [9344] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-23 09:15:41.805 MSK [9344] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-23 09:15:41.846 MSK [29056] ERROR:  Основание уже есть. Вторая запись не создана
+2026-12-23 09:15:41.846 MSK [29056] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 37 at RAISE
+2026-12-23 09:15:41.846 MSK [29056] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-23 09:15:41.985 MSK [13816] ERROR:  Отклонение без комментария не сохраняется
+2026-12-23 09:15:41.985 MSK [13816] CONTEXT:  PL/pgSQL function decide_payment(integer,integer,boolean,text) line 23 at RAISE
+2026-12-23 09:15:41.985 MSK [13816] STATEMENT:  SELECT isup.decide_payment($1,$2,$3,$4) AS result
+2026-12-23 09:15:42.072 MSK [20428] ERROR:  Платёж PL-248 не в статусе «к оплате»
+2026-12-23 09:15:42.072 MSK [20428] CONTEXT:  PL/pgSQL function create_and_send_registry(integer,integer[]) line 26 at RAISE
+2026-12-23 09:15:42.072 MSK [20428] STATEMENT:  SELECT isup.create_and_send_registry($1, $2::int[]) AS id
+2026-12-23 09:15:42.277 MSK [7724] ERROR:  duplicate key value violates unique constraint "counterparty_inn_key"
+2026-12-23 09:15:42.277 MSK [7724] DETAIL:  Key (inn)=(7816123456) already exists.
+2026-12-23 09:15:42.277 MSK [7724] STATEMENT:  INSERT INTO isup.counterparty (inn, name, bank_account, bik)
+	       VALUES ($1, $2, $3, $4)
+	       RETURNING id, inn, name
+2026-12-23 09:15:42.484 MSK [15480] ERROR:  Реквизиты неполные. Платёж не создан
+2026-12-23 09:15:42.484 MSK [15480] CONTEXT:  PL/pgSQL function register_payment(integer,text,integer,integer,text,numeric,integer,integer,date,text,text,boolean) line 15 at RAISE
+2026-12-23 09:15:42.484 MSK [15480] STATEMENT:  SELECT isup.register_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) AS id
+2026-12-23 09:17:19.509 MSK [11552] FATAL:  role "ilyal" does not exist
+2026-12-23 09:17:19.867 MSK [24524] LOG:  checkpoint starting: immediate force wait
+2026-12-23 09:17:20.133 MSK [24524] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.004 s, sync=0.141 s, total=0.267 s; sync files=6, longest=0.041 s, average=0.024 s; distance=5794 kB, estimate=5803 kB; lsn=0/6252DC8, redo lsn=0/6252D70
+2026-12-23 09:18:07.204 MSK [30468] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-23 09:18:07.205 MSK [30468] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-12-23 09:18:07.282 MSK [18896] LOG:  database system was interrupted; last known up at 2026-12-23 09:17:20 MSK
+2026-12-23 09:18:07.682 MSK [18896] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-23 09:18:07.701 MSK [18896] LOG:  redo starts at 0/6252D70
+2026-12-23 09:18:07.702 MSK [18896] WARNING:  could not open directory "base/25096": No such file or directory
+2026-12-23 09:18:07.702 MSK [18896] CONTEXT:  WAL redo at 0/6252E78 for Database/DROP: dir 1663/25096
+2026-12-23 09:18:07.702 MSK [18896] WARNING:  some useless files may be left behind in old database directory "base/25096"
+2026-12-23 09:18:07.702 MSK [18896] CONTEXT:  WAL redo at 0/6252E78 for Database/DROP: dir 1663/25096
+2026-12-23 09:18:07.898 MSK [18896] LOG:  invalid record length at 0/67F5590: expected at least 24, got 0
+2026-12-23 09:18:07.898 MSK [18896] LOG:  redo done at 0/67F5558 system usage: CPU: user: 0.00 s, system: 0.03 s, elapsed: 0.19 s
+2026-12-23 09:18:07.922 MSK [20720] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-23 09:18:14.141 MSK [20720] LOG:  checkpoint complete: wrote 1184 buffers (7.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.105 s, sync=6.067 s, total=6.241 s; sync files=423, longest=0.115 s, average=0.015 s; distance=5770 kB, estimate=5770 kB; lsn=0/67F5590, redo lsn=0/67F5590
+2026-12-23 09:18:14.213 MSK [30468] LOG:  database system is ready to accept connections
+2026-12-23 09:18:16.601 MSK [20720] LOG:  checkpoint starting: immediate force wait
+2026-12-23 09:18:16.719 MSK [20720] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.051 s, total=0.118 s; sync files=2, longest=0.028 s, average=0.026 s; distance=3 kB, estimate=5193 kB; lsn=0/67F6530, redo lsn=0/67F64D8
+2026-12-23 09:23:16.719 MSK [20720] LOG:  checkpoint starting: time
+2026-12-23 09:23:23.528 MSK [33164] FATAL:  role "ilyal" does not exist
+2026-12-23 09:23:23.578 MSK [5900] FATAL:  terminating connection due to administrator command
+2026-12-23 09:23:23.578 MSK [14936] FATAL:  terminating connection due to administrator command
+2026-12-23 09:23:23.578 MSK [24336] FATAL:  terminating connection due to administrator command
+2026-12-23 09:23:23.578 MSK [19720] FATAL:  terminating connection due to administrator command
+2026-12-23 09:23:23.578 MSK [29684] FATAL:  terminating connection due to administrator command
+2026-12-23 09:23:23.578 MSK [16164] FATAL:  terminating connection due to administrator command
+2026-12-23 09:23:23.578 MSK [30188] FATAL:  terminating connection due to administrator command
+2026-12-23 09:23:23.578 MSK [8124] FATAL:  terminating connection due to administrator command
+2026-12-23 09:23:23.578 MSK [4932] FATAL:  terminating connection due to administrator command
+2026-12-23 09:23:23.578 MSK [31676] FATAL:  terminating connection due to administrator command
+2026-12-23 09:23:23.949 MSK [20720] LOG:  checkpoint complete: wrote 74 buffers (0.5%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.866 s, sync=0.123 s, total=7.231 s; sync files=6, longest=0.026 s, average=0.021 s; distance=5770 kB, estimate=5770 kB; lsn=0/6D9AAA8, redo lsn=0/6D99010
+2026-12-23 09:23:23.949 MSK [20720] LOG:  checkpoint starting: immediate force wait
+2026-12-23 09:23:24.049 MSK [20720] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.036 s, total=0.100 s; sync files=2, longest=0.020 s, average=0.018 s; distance=6 kB, estimate=5194 kB; lsn=0/6D9AB78, redo lsn=0/6D9AB20
+2026-12-23 09:24:08.750 MSK [23116] FATAL:  role "ilyal" does not exist
+2026-12-23 09:24:09.111 MSK [20720] LOG:  checkpoint starting: immediate force wait
+2026-12-23 09:24:09.364 MSK [20720] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.004 s, sync=0.133 s, total=0.253 s; sync files=6, longest=0.033 s, average=0.023 s; distance=5770 kB, estimate=5770 kB; lsn=0/733D750, redo lsn=0/733D6F8
+2026-12-23 09:24:38.290 MSK [29072] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 09:24:38.290 MSK [19380] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 09:24:38.290 MSK [23988] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 09:24:38.290 MSK [21128] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 09:24:38.290 MSK [25136] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 09:24:38.290 MSK [29364] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 09:24:38.290 MSK [17104] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 09:24:38.290 MSK [21000] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 09:24:38.291 MSK [33032] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 09:24:38.291 MSK [7140] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-23 09:28:23.939 MSK [30468] LOG:  client backend (PID 31504) was terminated by exception 0xC000013A
+2026-12-23 09:28:23.939 MSK [30468] DETAIL:  Failed process was running: SELECT id, inn, name, bank_account, bik, is_active FROM isup.counterparty ORDER BY name
+2026-12-23 09:28:23.939 MSK [30468] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-12-23 09:28:23.939 MSK [30468] LOG:  terminating any other active server processes
+2026-12-23 09:28:23.949 MSK [30468] LOG:  received fast shutdown request
+^C2026-12-23 20:01:13.671 MSK [14424] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-23 20:01:13.672 MSK [14424] LOG:  listening on IPv4 address "127.0.0.1", port 55441
+2026-12-23 20:01:13.793 MSK [24420] LOG:  database system was interrupted; last known up at 2026-12-23 09:24:09 MSK
+2026-12-23 20:01:15.280 MSK [24420] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-23 20:01:15.301 MSK [24420] LOG:  redo starts at 0/733D6F8
+2026-12-23 20:01:15.302 MSK [24420] WARNING:  could not open directory "base/33288": No such file or directory
+2026-12-23 20:01:15.302 MSK [24420] CONTEXT:  WAL redo at 0/733D800 for Database/DROP: dir 1663/33288
+2026-12-23 20:01:15.302 MSK [24420] WARNING:  some useless files may be left behind in old database directory "base/33288"
+2026-12-23 20:01:15.302 MSK [24420] CONTEXT:  WAL redo at 0/733D800 for Database/DROP: dir 1663/33288
+2026-12-23 20:01:15.499 MSK [24420] LOG:  invalid record length at 0/78E1BB0: expected at least 24, got 0
+2026-12-23 20:01:15.499 MSK [24420] LOG:  redo done at 0/78E1B80 system usage: CPU: user: 0.01 s, system: 0.07 s, elapsed: 0.19 s
+2026-12-23 20:01:15.519 MSK [28992] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-23 20:01:22.145 MSK [28992] LOG:  checkpoint complete: wrote 1184 buffers (7.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.110 s, sync=6.430 s, total=6.644 s; sync files=423, longest=0.127 s, average=0.016 s; distance=5777 kB, estimate=5777 kB; lsn=0/78E1BB0, redo lsn=0/78E1BB0
+2026-12-23 20:01:22.214 MSK [14424] LOG:  database system is ready to accept connections
+2026-12-23 20:01:24.658 MSK [28992] LOG:  checkpoint starting: immediate force wait
+2026-12-23 20:01:24.822 MSK [28992] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.069 s, total=0.165 s; sync files=2, longest=0.039 s, average=0.035 s; distance=4 kB, estimate=5199 kB; lsn=0/78E2E00, redo lsn=0/78E2DA8
+2026-12-23 20:01:29.364 MSK [2972] ERROR:  canceling statement due to user request
+2026-12-23 20:01:29.367 MSK [14424] LOG:  background worker "logical replication launcher" (PID 2972) was terminated by exception 0xC000013A
+2026-12-23 20:01:29.367 MSK [14424] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-12-23 20:01:29.367 MSK [14424] LOG:  terminating any other active server processes
+2026-12-23 20:01:29.374 MSK [14424] LOG:  received fast shutdown request
+^C
